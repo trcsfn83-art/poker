@@ -398,6 +398,15 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
     <li><b>Confronto.</b> Vince il punto più alto. Se in gioco è rimasta almeno una persona, carte e punti li vedono tutti, anche chi ha passato. Se sono rimasti solo giocatori del computer, chi ha passato sa solo chi vince e quanto. Se passano tutti gli altri, chi vince non mostra la mano, a meno che debba riscuotere gli onori.</li>
     <li><b>Apertura mostrata.</b> A fine colpo tutti vedono le carte con cui si è aperto, e solo quelle, anche se chi ha aperto ha passato o ha vinto senza confronto. Con il buio non c'è apertura da mostrare.</li>
   </ul>
+  <h3>Le chiamate particolari</h3>
+  <p>Valgono nel poker normale, non nelle teresine. Le usano anche i giocatori del computer.</p>
+  <ul>
+    <li><b>Parola al servito.</b> Dopo il cambio, se deve ancora parlare uno che non ha cambiato carte, chi parla prima di lui può lasciargli la parola, uno dopo l'altro. Vale come un paròl: il pulsante cambia nome da solo.</li>
+    <li><b>Parola a chi ha rilanciato.</b> È la stessa cosa, verso chi ha fatto l'ultimo rilancio prima del cambio, se deve ancora parlare. Se c'è anche un servito, la parola va al servito.</li>
+    <li><b>Rompo l'apertura.</b> Chi ha aperto può scartare una delle carte con cui ha aperto, per esempio una della coppia per cercare il colore. Il gioco lo dice a tutti. A fine colpo l'apertura si mostra lo stesso, con le carte che aveva.</li>
+    <li><b>Punto al buio.</b> Dopo il cambio puoi puntare o rilanciare senza aver guardato le carte nuove: scegli "Lascia coperta" e poi punta. Il gioco dice a tutti che hai puntato al buio. Se ne hai spizzata anche solo una, o solo un angolo, la puntata è normale.</li>
+    <li><b>Bluff.</b> Anche i giocatori del computer ogni tanto bluffano, ma mai sull'apertura: senza le carte giuste nessuno può aprire.</li>
+  </ul>
   <h3>Gli onori</h3>
   <p>Nel poker normale, non nelle teresine, chi vince con un poker riceve 2,50 € da ognuno degli altri giocatori, e chi vince con una scala reale 5 €. Pagano tutti, anche chi ha passato, oltre al piatto. Sono dovuti appena qualcuno vede l'apertura o il buio, anche se poi passano tutti: in quel caso chi vince mostra le carte. Se nessuno vede, gli onori non si prendono. Chi perde la mano non prende onori. Chi non arriva alla quota dà quello che ha. Se più scale reali dividono il piatto, ognuna riceve gli onori da chi non ha vinto.</p>
   <h3>Paròl per tutti</h3>
@@ -446,7 +455,7 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <h3>Il conto delle serate</h3>
   <p>Ogni partita in rete arrivata alla classifica finale entra nel conto delle serate, con le cifre dei conti veri: chi ha vinto e perso ogni sera, e il totale. Le persone si riconoscono dal nome, quindi scrivete sempre lo stesso. Ogni dispositivo tiene le partite a cui ha partecipato. Quando vi ritrovate allo stesso tavolo, il dispositivo di chi lo apre e quello di ogni amico si scambiano le partite che avete fatto insieme, così se uno le ha perse le ritrova.</p>
   <h3>Spizzare</h3>
-  <p>Spizzare vuol dire scoprire una carta piano piano, per indovinarla prima di vederla tutta. Le carte arrivano coperte, sia alla distribuzione sia dopo il cambio, e si tengono unite, una sull'altra. Clicca più volte e in fretta sulla carta, o toccala se sei al telefono: a ogni colpetto quella di sopra scivola un poco, e sotto spunta subito l'angolo in alto a sinistra con il numero, poi il resto della carta. Se ti fermi, resta dov'è. Le carte già viste restano aperte a ventaglio, così le leggi mentre scopri la prossima. Puoi anche trascinarla con il dito o con il mouse.</p>
+  <p>Spizzare vuol dire scoprire una carta piano piano, per indovinarla prima di vederla tutta. Quando alzi le carte la prima la vedi subito e le altre stanno sotto, unite: si spizza dalla seconda. Dopo il cambio si spizzano tutte le carte nuove. Clicca più volte e in fretta sulla carta, o toccala se sei al telefono: a ogni colpetto quella di sopra scivola un poco, e sotto spunta subito l'angolo in alto a sinistra con il numero, poi il resto della carta. Se ti fermi, resta dov'è. Le carte già viste restano aperte a ventaglio, così le leggi mentre scopri la prossima. Puoi anche trascinarla con il dito o con il mouse.</p>
   <p>Un aiuto dal lato lungo: due semi sul margine sono un 5, tre un 6, un 7 o un 8, quattro un 9 o un 10. Se vedi una cornice è una figura, se non vedi nulla è un asso. Se lasci una carta coperta, toccala quando vuoi per riprenderla.</p>
   <p class="firma">Sviluppato da Stefano Trocino</p>
   <div class="fine"><button type="button" id="chiudi-regole">Ho capito</button></div>
@@ -560,6 +569,11 @@ const Motore = (() => {
     return l.sort((a, b) => b.r - a.r || b.s - a.s);
   }
 
+  /* Rompe l'apertura chi, dopo averla dichiarata, scarta una delle carte che la formavano e non ha più una coppia che basterebbe. */
+  function rompe(apre, tenute, soglia) {
+    return apre.some(c => !tenute.some(t => t.r === c.r && t.s === c.s)) && !tenute.some((c, i) => c.r >= soglia && tenute.findIndex(t => t.r === c.r) < i);
+  }
+
   /* Scarto "da manuale": restituisce gli indici da cambiare. */
   function scarto(carte, low) {
     const v = valuta(carte, low), tutti = [0, 1, 2, 3, 4];
@@ -632,7 +646,7 @@ const Motore = (() => {
   /* ---- Avversari ---- carattere: {prudenza, grinta, bluff} da 0 a 1 */
   function decidi(p, tipo, x, P, giri = 140, rnd = Math.random) {
     const c = p.carattere;
-    if (tipo === 'rientro') return x.costo < x.piatto / x.n * (1.15 - c.prudenza * .4) && x.costo < p.fiches * .6;
+    if (tipo === 'rientro') return x.costo <= CIP && rnd() < .95 - c.prudenza * .25 || x.costo < x.piatto / x.n * (1.35 - c.prudenza * .4) && x.costo < p.fiches * .6;
     if (tipo === 'perdente') return rnd() < .3 + c.grinta * .5 ? Math.max(x.min, Math.min(x.max, aCip(p.fiches * (.15 + rnd() * .4)))) : 0;
     if (tipo === 'gioco') return stima(p, P, giri, rnd) > 1.1 / P.inGioco.length;
     if (tipo === 'buio') return p.fiches > x.costo * 8 && rnd() < c.grinta * .22;
@@ -640,8 +654,12 @@ const Motore = (() => {
     if (tipo === 'over') return p.fiches > x.costo * 6 && rnd() < c.grinta * .15;
     if (tipo === 'cambio') {
       const s = scarto(p.mano, P.low), v = valuta(p.mano, P.low);
+      /* Chi bluffa resta servito o cambia una carta sola, come se avesse già il punto. */
+      if (v.cat <= 1 && (p.finta || rnd() < c.bluff * .07)) { p.finta = true; return rnd() < .6 ? [] : s.length > 1 ? [p.mano.reduce((m, k, i) => (p.mano.filter(y => y.r === k.r).length < 2 && (m < 0 || k.r < p.mano[m].r) ? i : m), -1)].filter(i => i >= 0) : s; }
       p.finta = false;
-      if (v.cat <= 1 && rnd() < c.bluff * .1) { p.finta = true; return []; }
+      /* Chi ha aperto con una coppia e ha quattro carte dello stesso seme a volte rompe l'apertura per cercare il colore. */
+      const f = x.apre && v.cat === 1 ? progetto(p.mano, P.low, { seme: true }) : -1;
+      if (f >= 0 && rnd() < .15 + c.grinta * .4) return [f];
       if (v.cat === 3 && rnd() < c.bluff * .5) return s.slice(0, 1);
       return s;
     }
@@ -650,26 +668,35 @@ const Motore = (() => {
     if (tipo === 'apertura') {
       if (!x.puo) return { a: 'passo' };
       const e = stima(p, P, giri, rnd);
-      if (e < .2 && rnd() < c.prudenza * .5) return { a: 'passo' };
+      if (e < .2 && rnd() < c.prudenza * .2) return { a: 'passo' };
       return { a: 'punta', q: punta(Math.min(1, e * .8 + c.grinta * .4 * rnd())) };
     }
-    let e = stima(p, P, giri, rnd);
-    e = Math.pow(e, 1 + .22 * x.rilanci);
+    /* La prima puntata dice poco, i rilanci di più: davanti a quelli ci si pensa. */
+    const e = Math.pow(stima(p, P, giri, rnd), 1 + .22 * Math.max(0, x.rilanci - (tipo === 'dopo' ? 1 : 0)));
     const chiede = x.daVedere, prezzo = chiede / (x.piatto + chiede);
+    /* Un bluff e un punto vero puntano cifre dello stesso tipo, così la puntata non dice che cosa c'è sotto. */
+    const cifra = () => punta(.15 + rnd() * .35 + c.grinta * .3 * rnd()), bluff = () => { p.finta = true; return { a: 'punta', q: cifra(), bluff: true }; };
+    /* Ogni tanto si punta al buio: qui il giocatore non tiene conto delle carte nuove, proprio come chi non le ha guardate. */
+    if (tipo === 'dopo' && !chiede && x.max && p.cambiate > 0 && !p.finta && rnd() < c.grinta * .05) return { a: 'punta', q: rnd() < .6 ? x.min : cifra(), nonviste: true };
     if (tipo === 'prima') {
-      if (x.max && x.rilanci < 3 && e > 1.45 / n + .08 && rnd() < .25 + c.grinta * .5) return { a: 'punta', q: punta(e * (.4 + c.grinta * .5)) };
+      if (x.max && x.rilanci < 3 && e > 1.45 / n + .08 && rnd() < .25 + c.grinta * .5) return { a: 'punta', q: cifra() };
       if (!chiede) return { a: 'sto' };
+      if (x.max && !x.rilanci && !p.finta && e < 1 / n && rnd() < c.bluff * .09) return bluff();
+      /* Per un cip si resta, a meno che le carte non diano proprio speranza. */
+      if (chiede <= CIP && e * n > .22 + c.prudenza * .22) return { a: 'vedo' };
       const peso = chiede / p.fiches;
-      return e > prezzo * (.85 + c.prudenza * .35) + peso * .12 ? { a: 'vedo' } : { a: 'passo' };
+      return e > prezzo * (.62 + c.prudenza * .35) + peso * .12 ? { a: 'vedo' } : { a: 'passo' };
     }
     if (!chiede) {
-      if (x.max && (e > .56 && rnd() < .5 + c.grinta * .45)) return { a: 'punta', q: punta((e - .4) * (.8 + c.grinta * .7)) };
-      if (x.max && (p.finta || (p.cambiate <= 1 && rnd() < c.bluff * .35) || rnd() < c.bluff * .07)) return { a: 'punta', q: punta(.5 + rnd() * .4) };
+      /* Ogni tanto chi ha il punto fa finta di niente e dice paròl. */
+      if (x.max && e > .56 && rnd() < .5 + c.grinta * .4) return { a: 'punta', q: cifra() };
+      if (x.max && e < .5 && rnd() < (p.finta ? .8 : (p.cambiate <= 1 ? .04 : .01) + c.bluff * (p.cambiate <= 1 ? .25 : .07) + (x.ultimo ? c.bluff * .1 : 0))) return bluff();
       return { a: 'parol' };
     }
-    if (x.max && x.rilanci < 4 && e > .8 && rnd() < .35 + c.grinta * .5) return { a: 'punta', q: punta(e * .8) };
-    if (x.max && x.rilanci < 2 && (p.finta ? rnd() < .4 : rnd() < c.bluff * .04)) return { a: 'punta', q: punta(.7) };
-    return e > prezzo * (.95 + c.prudenza * .3) ? { a: 'vedo' } : { a: 'passo' };
+    if (x.max && x.rilanci < 4 && e > .8 && rnd() < .35 + c.grinta * .5) return { a: 'punta', q: cifra() };
+    if (x.max && x.rilanci < 2 && e < .5 && rnd() < (p.finta ? .35 : c.bluff * .05)) return bluff();
+    if (chiede <= CIP && e > .05 + c.prudenza * .07) return { a: 'vedo' };
+    return e > prezzo * (.8 + c.prudenza * .3) ? { a: 'vedo' } : { a: 'passo' };
   }
 
   /* Finale di partita, a richiesta: tre giri di solo poker (in ognuno tutti fanno le carte una volta) e quattro
@@ -777,7 +804,7 @@ const Motore = (() => {
       let invito = tutti ? this.finale.inviti[this.finale.passo] : this.invito;
       if (tutti) this.soglia = 13; /* nei giri e nei colpi si apre sempre con almeno una coppia di K */
       const nuovo = !this.fondo;
-      this.apertore = this.buio = null; this.prova = null; this.vista = false; this.fase = 'invito';
+      this.apertore = this.buio = null; this.prova = null; this.vista = false; this.rilancia = null; this.fase = 'invito';
       for (const g of this.g) Object.assign(g, { dentro: g.vivo, mano: [], scarti: [], versato: 0, cambiate: null, alBuio: false, finta: false, perso: false, quota: ancora ? g.quota : 0, viste: new Set() });
       await this.evento('inizio', { n });
 
@@ -905,7 +932,10 @@ const Motore = (() => {
         const piatto = this.piatto, resta = p.fiches - (alto - p.versato);
         const puoAlzare = rivali && resta > 0 && !(soloVedere && !p.alBuio);
         const max = puoAlzare ? Math.min(resta, piatto + daVedere) : 0, min = Math.min(this.cip, max);
-        const m = await this.chiedi(p, tipo, { daVedere, piatto, min, max, rilanci, ultimo: !coda.length });
+        /* Dopo il cambio, chi ha cambiato e parla prima di uno servito può dire "Parola al servito": vale come un paròl. */
+        /* Allo stesso modo si può lasciare la parola a chi ha fatto l'ultimo rilancio prima del cambio. */
+        const verso = tipo !== 'dopo' || daVedere ? null : p.cambiate > 0 && coda.some(g => g.dentro && g.cambiate === 0) ? 'servito' : coda.includes(this.rilancia) && this.rilancia.dentro ? 'rilancio' : null;
+        const m = await this.chiedi(p, tipo, { daVedere, piatto, min, max, rilanci, ultimo: !coda.length, verso });
         let a = m.a;
         /* L'apertura, o il buio, è vista: da qui gli onori si pagano anche se poi passano tutti. */
         if (tipo === 'prima' && p !== this.apertore && a !== 'passo') this.vista = true;
@@ -914,15 +944,18 @@ const Motore = (() => {
           this.versa(p, daVedere + q);
           if (tipo === 'giro' && !this.apertore) this.apertore = p;
           rilanci++; mossa = true; soloVedere = false;
+          if (tipo === 'prima') this.rilancia = p;
+          /* Punto al buio: solo dopo il cambio, da chi non ha ancora guardato le carte nuove. Lo si dice al tavolo. */
+          const buia = tipo === 'dopo' && !!m.nonviste && p.cambiate > 0;
           coda = this.dopo(p.i, g => g.dentro && g !== p && g.fiches > 0);
-          await this.evento('mossa', { p, a: daVedere || tipo === 'prima' ? 'rilancio' : 'punto', q, resto: !p.fiches, pieno: q === max && p.fiches > 0, minimo: q === this.cip });
+          await this.evento('mossa', { p, a: daVedere || tipo === 'prima' ? 'rilancio' : 'punto', q, resto: !p.fiches, pieno: q === max && p.fiches > 0, minimo: q === this.cip, buia });
           continue;
         }
         if (daVedere) {
           if (a === 'passo') { p.dentro = false; await this.evento('mossa', { p, a }); }
           else { this.versa(p, daVedere); await this.evento('mossa', { p, a: 'vedo', q: daVedere, resto: !p.fiches }); }
         } else if (tipo === 'giro' && a === 'passo') { p.dentro = false; await this.evento('mossa', { p, a }); }
-        else await this.evento('mossa', { p, a: tipo === 'prima' ? 'sto' : 'parol' });
+        else await this.evento('mossa', { p, a: tipo === 'prima' ? 'sto' : 'parol', verso });
       }
       return mossa;
     }
@@ -943,11 +976,12 @@ const Motore = (() => {
         return this.tallone.pop();
       };
       for (const p of ord) {
-        let via = await this.chiedi(p, 'cambio', {});
+        let via = await this.chiedi(p, 'cambio', p === this.apertore && this.prova ? { apre: this.prova.carte, soglia: this.soglia } : {});
         via = [...new Set(via)].filter(i => i >= 0 && i < 5);
         p.cambiate = via.length; this.rimescolato = false;
         p.scarti = via.map(i => p.mano[i]);
         p.mano = p.mano.filter((_, i) => !via.includes(i));
+        const rotta = p === this.apertore && !!this.prova && rompe(this.prova.carte, p.mano, this.soglia);
         const ora = Math.min(3, via.length), nuove = [];
         for (let k = 0; k < ora; k++) nuove.push(pesca(p));
         if (via.length > 3) {
@@ -958,7 +992,7 @@ const Motore = (() => {
         }
         p.mano.push(...nuove);
         fatti.push(p);
-        await this.evento('cambio', { p, n: via.length, nuove, rimescolato: this.rimescolato });
+        await this.evento('cambio', { p, n: via.length, nuove, rimescolato: this.rimescolato, rotta });
       }
       for (const [p, k] of sospesi) {
         const nuove = [];
@@ -1024,7 +1058,7 @@ const Motore = (() => {
       await this.esce(usciti);
     }
   }
-  return { SEMI, PUNTI, sigla, nome, mazzo, mescola, valuta, confronta, vincitori, descrivi, bilaterale, ONORI, FINALE, GIRI, PERDENTE, CIP, aCip, puoAprire, carteApertura, palese, scarto, stima, decidi, Partita };
+  return { SEMI, PUNTI, sigla, nome, mazzo, mescola, valuta, confronta, vincitori, descrivi, bilaterale, ONORI, FINALE, GIRI, PERDENTE, CIP, aCip, puoAprire, carteApertura, rompe, palese, scarto, stima, decidi, Partita };
 })();
 if (typeof module !== 'undefined') module.exports = Motore;
 
@@ -1173,24 +1207,29 @@ const Teresina = (M => {
   function decidi(p, tipo, x, P, rnd = Math.random) {
     const c = p.carattere;
     if (tipo === 'variante') return { id: x.lista[Math.floor(rnd() * x.lista.length)].id };
-    if (tipo === 'rientro') return x.costo < x.piatto / x.n * (1.7 - c.prudenza * .5) && x.costo < p.fiches * .6;
+    if (tipo === 'rientro') return x.costo <= M.CIP && rnd() < .95 - c.prudenza * .25 || x.costo < x.piatto / x.n * (1.7 - c.prudenza * .5) && x.costo < p.fiches * .6;
     if (tipo === 'una') { /* cambia la carta meno utile, se il punto non è già fatto */
       const s = M.scarto(p.mano, P.low);
       return s.length && rnd() < .9 ? s.reduce((a, b) => (p.mano[b].r < p.mano[a].r ? b : a)) : -1;
     }
     const n = P.inGioco.length, e0 = stima(p, P, rnd);
-    const e = Math.pow(e0, 1 + .2 * x.rilanci), forza = e * n;
+    const e = Math.pow(e0, 1 + (x.daVedere > M.CIP ? .35 * x.rilanci : 0)), forza = e * n;
     const punta = f => Math.max(x.min, Math.min(x.max, M.aCip(x.min + (x.max - x.min) * f)));
+    /* Bluff e punti veri puntano cifre dello stesso tipo. Chi comincia un bluff di solito lo porta avanti. */
+    const grossa = () => punta(.25 + rnd() * .5 + c.grinta * .25 * rnd()), cifra = () => (rnd() < .5 ? x.min : grossa()), bluff = () => { p.finta = true; return { a: 'punta', q: grossa(), bluff: true }; };
     if (!x.daVedere) {
+      if (x.max && forza > 1.3 && rnd() < .12 + c.grinta * .35) return { a: 'punta', q: cifra() };
+      if (x.max && forza < 1 && rnd() < (p.finta ? .65 : (.01 + c.bluff * .07) * (n > 3 ? .5 : 2))) return bluff();
       /* Se nessuno punta il colpo finisce lì: chi parla per ultimo spesso tiene viva la mano con un cip. */
-      if (x.max && x.ultimo && forza > .3 && rnd() < .82 + c.grinta * .16) return { a: 'punta', q: forza > 1.5 ? punta(rnd() * .3) : x.min };
-      if (x.max && forza > 1.3 && rnd() < .2 + c.grinta * .5) return { a: 'punta', q: punta(rnd() * .3 + c.grinta * .3 * e) };
-      if (x.max && rnd() < c.bluff * .1) return { a: 'punta', q: punta(.3 * rnd()) };
+      if (x.max && x.ultimo && forza > .3 && rnd() < .82 + c.grinta * .16) return { a: 'punta', q: x.min };
       return { a: 'parol' };
     }
-    if (x.max && x.rilanci < 2 && forza > 1.9 && e > .5 && rnd() < c.grinta * .55) return { a: 'punta', q: punta(.2 + .5 * e * rnd()) };
+    if (x.max && x.rilanci < 3 && forza > 1.7 && e > .45 && rnd() < .05 + c.grinta * .35) return { a: 'punta', q: cifra() };
+    if (x.max && x.rilanci < 2 && forza < 1 && rnd() < (p.finta ? .25 : c.bluff * .025)) return bluff();
+    /* Per un cip si resta, a meno che le carte non diano proprio speranza; su un rilancio si pesa se ne vale la pena. */
+    if (x.daVedere <= M.CIP && forza > .2 + c.prudenza * .22) return { a: 'vedo' };
     const prezzo = x.daVedere / (x.piatto + x.daVedere);
-    return e > prezzo * (.85 + c.prudenza * .35) + x.daVedere / p.fiches * .08 ? { a: 'vedo' } : { a: 'passo' };
+    return e > prezzo * (.8 + c.prudenza * .35) + x.daVedere / p.fiches * .12 ? { a: 'vedo' } : { a: 'passo' };
   }
 
   /* ---- Una mano ---- */
@@ -1210,7 +1249,7 @@ const Teresina = (M => {
     if (!ancora) { this.riserva = this.fondo; this.fondo = 0; }
     this.modo = 'teresina'; this.fase = 'invito'; this.apertore = this.buio = this.prova = null;
     this.low = 11 - n; this.cip = this.invito;
-    for (const g of this.g) Object.assign(g, { dentro: attivi.includes(g), perso: false, mano: [], viste: new Set(), scarti: [], versato: 0, cambiate: null, alBuio: false });
+    for (const g of this.g) Object.assign(g, { dentro: attivi.includes(g), perso: false, mano: [], viste: new Set(), scarti: [], versato: 0, cambiate: null, alBuio: false, finta: false });
     const t = this.t = { P: this, v: null, comuni: [], jolly: 0, note: [], sforzo };
     await this.evento('inizio', { n });
     const chi = maz;
@@ -1549,7 +1588,29 @@ const Disegni = (() => {
   }
   const viso = n => `<svg class="viso" viewBox="0 0 100 100" aria-hidden="true">${VISI[n] || (suMisura(n) ? disegnaSuMisura(n) : iniziale(n))}</svg>`;
   /* Carte comuni della teresina, disposte secondo la variante. */
+  /* Disgraziata: sopra e sotto restano separate; in ognuna ogni seme ha la sua colonna, sempre allo stesso posto, con la carta più alta in alto
+     e le altre a scendere, accavallate. Le carte ancora coperte stanno in un mazzetto a destra. */
+  const SEMI = [0, 2, 1, 3];
+  function colonne({ v, comuni }) {
+    return v.linee.map(l => ({ semi: SEMI.map(s => l.filter(i => comuni[i].su && comuni[i].c.s === s).sort((a, b) => comuni[b].c.r - comuni[a].c.r)), coperte: l.filter(i => !comuni[i].su) }));
+  }
+  function disgraziata(t, nuove) {
+    const L = colonne(t), H = 48, alte = L.map(x => Math.max(1, ...x.semi.map(c => c.length))), passi = alte[0] + alte[1] - 2, passo = Math.max(18, Math.min(23, 120 / Math.max(1, passi)));
+    const w = L.some(x => x.coperte.length) ? 188 : 148; let y = 2, s = '';
+    L.forEach((x, k) => {
+      const alto = 44 + (alte[k] - 1) * passo;
+      x.semi.forEach((c, j) => c.forEach((i, q) => {
+        const { r, s: seme } = t.comuni[i].c, n = nuove.includes(i);
+        s += `<g class="tav" data-c="${r}-${seme}" transform="translate(${2 + j * 37} ${(y + q * passo).toFixed(1)})"><rect width="32" height="44" rx="4" fill="#fffdf6" stroke="${n ? '#f0b84a' : '#b3a37f'}" stroke-width="${n ? 2.6 : 1}"/><g fill="${tinta(seme)}"><text x="${r === 10 ? 11 : 10}" y="15.5" text-anchor="middle" font-size="16" font-weight="700">${Motore.sigla(r)}</text>${pip(seme, 24, 10, .55)}${q === c.length - 1 ? pip(seme, 16, 31, .95) : ''}</g></g>`;
+      }));
+      x.coperte.forEach((i, q) => { s += `<g transform="translate(${154 - q * .6} ${(y + q * 1.6).toFixed(1)}) scale(.32 .3143)">${retro}</g>`; });
+      y += Math.max(alto, x.coperte.length ? 44 + x.coperte.length * 1.6 : 0) + (k ? 2 : 0);
+      if (!k) { s += `<path d="M2 ${(y + 5).toFixed(1)}H146" stroke="#fbf4e2" stroke-opacity=".45" stroke-width="1.2"/>`; y += 10; }
+    });
+    return `<svg viewBox="0 0 ${w} ${y.toFixed(1)}" style="height:calc(${(y / H * 1.15).toFixed(2)} * var(--riga, 55px))" role="img" aria-label="Carte in tavola: sopra e sotto, una colonna per seme">${s}</svg>`;
+  }
   function vele({ v, comuni }, nuove = []) {
+    if (v.id === 'missile') return disgraziata({ v, comuni }, nuove);
     const W = 36, H = 48, xs = comuni.map(x => x.p[0]), ys = comuni.map(x => x.p[1]), x0 = Math.min(...xs), righe = Math.max(...ys) + 1;
     const m = v.righe ? 52 : 0, w = (Math.max(...xs) - x0) * W + 32 + m + 4, h = righe * H;
     return `<svg viewBox="0 0 ${w} ${h}" style="height:calc(${(h / H).toFixed(2)} * var(--riga, 55px))" role="img" aria-label="Carte in tavola">${(v.righe || []).map((r, i) => `<text x="2" y="${i * H + 28}" font-size="14" font-weight="700" fill="#fbf4e2">${r}</text>`).join('')}${comuni.map((k, i) => {
@@ -1559,7 +1620,7 @@ const Disegni = (() => {
         : `<g transform="scale(.32 .3143)">${retro}</g>`}</g>`;
     }).join('')}</svg>`;
   }
-  return { carta, retro, RETRO, mini, viso, vele, TRATTI, quante, suMisura };
+  return { carta, retro, RETRO, mini, viso, vele, colonne, TRATTI, quante, suMisura };
 })();
 
 </script>
@@ -1721,7 +1782,7 @@ const Rete = ((M, T) => {
     if (tipo === 'una') return dove(r);
     if (tipo === 'cambio') { if (!Array.isArray(r) || r.length > 5) return undefined; const l = r.map(dove); return l.includes(-1) || new Set(l).size !== l.length ? undefined : l; }
     if (!r || !['passo', 'punta', 'vedo', 'parol', 'sto'].includes(r.a)) return undefined;
-    if (r.a === 'punta') return Number.isInteger(r.q) && r.q >= 0 ? { a: 'punta', q: r.q } : undefined;
+    if (r.a === 'punta') return Number.isInteger(r.q) && r.q >= 0 ? { a: 'punta', q: r.q, ...(r.nonviste === true ? { nonviste: true } : {}) } : undefined;
     return { a: r.a };
   }
   /* Conti veri a fine partita, in centesimi. vinte: quanto ha vinto o perso nel gioco ogni persona, in unità da 5 centesimi.
@@ -1744,7 +1805,7 @@ const Rete = ((M, T) => {
     return { netti: netti.map(x => x || 0), passaggi: prova(netti, 0) };
   }
   const caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
-  return { VERSIONE: 10, cod, nome, messaggio, stesso, pulisci, visibili, foto, applica, rileggi, domanda, leggiDomanda, rispondo, controlla, saldi, caso };
+  return { VERSIONE: 11, cod, nome, messaggio, stesso, pulisci, visibili, foto, applica, rileggi, domanda, leggiDomanda, rispondo, controlla, saldi, caso };
 })(typeof Motore !== 'undefined' ? Motore : require('./motore.js'), typeof Teresina !== 'undefined' ? Teresina : require('./teresina.js'));
 if (typeof module !== 'undefined') module.exports = Rete;
 
@@ -2006,6 +2067,7 @@ const Chiamata = ({ manda, cambia, config }) => {
     { nome: 'Massimiliano', carattere: { prudenza: .3, grinta: .95, bluff: .5 } },
     { nome: 'Gianpiero', carattere: { prudenza: .6, grinta: .65, bluff: .4 } },
     { nome: 'Aldo', carattere: { prudenza: .1, grinta: .5, bluff: .35 } }];
+  const PAROLA = { servito: 'Parola al servito', rilancio: 'Parola a chi ha rilanciato' };
   const NUMERI = ['Servito', 'Una carta', 'Due carte', 'Tre carte', 'Quattro carte', 'Cinque carte'];
   const IO = 'Stefano', VECCHI = { Tu: IO, Gino: 'Saverio', Ines: 'Carmelo', Remo: 'Massimiliano', Elvira: 'Gianpiero', Giampiero: 'Gianpiero', Toni: 'Aldo' };
   const CHIAVE = 'poker-italiano-1';
@@ -2220,6 +2282,9 @@ const Chiamata = ({ manda, cambia, config }) => {
     b.insertAdjacentHTML('beforeend', '<div class="dorso"><span>Spizza</span></div>');
     b.onclick = () => apriLente(c);
   }
+  /* Punto al buio: vale solo se le carte del cambio sono ancora tutte coperte e non se n'è sbirciato nemmeno un angolo. */
+  let nuoveMie = [], sbirciate = false, aggiornaPunta = null;
+  const nonViste = () => !T() && nuoveMie.length > 0 && !sbirciate && nuoveMie.every(c => coperte.has(c));
   function scopri(c) {
     if (!coperte.delete(c)) return;
     suono('carta');
@@ -2279,6 +2344,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       const lx = x + a * 2, ly = y, l = Math.hypot(lx, ly);
       if (l > .5) { buio.setAttribute('transform', `translate(${-lx / l * 3} ${-ly / l * 3})`); buio.setAttribute('opacity', '.28'); } else buio.setAttribute('opacity', '0');
     };
+    metti(); /* il ventaglio è aperto da subito, senza aspettare il primo clic */
     const qui = e => { const r = k.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * k.viewBox.baseVal.width, (e.clientY - r.top) / r.height * 168]; };
     /* Porta u, dx, dy ai valori dati in ms millisecondi; una nuova mossa ferma la precedente. */
     const vai = (a, ms, poi) => {
@@ -2293,12 +2359,12 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     /* Scoperta abbastanza: quella di sopra prende il suo posto nel ventaglio. Il dorso della prima carta invece va via. */
     const togli = () => { via = true; if (su) return vai([1, 0, 0], 200, gira); const l = Math.hypot(dx, dy); vai(l > 30 ? [u, dx / l * 190, dy / l * 190] : [u, 190, 20], 200, gira); };
     const PASSI = 16;
-    const clic = () => { meta = Math.min(1, meta + 1 / PASSI); suono('piega'); vai([meta, 0, 0], 110, () => { if (quota > .5) togli(); }); };
+    const clic = () => { sbirciate = true; meta = Math.min(1, meta + 1 / PASSI); suono('piega'); vai([meta, 0, 0], 110, () => { if (quota > .5) togli(); }); };
     k.onpointerdown = e => { if (via) return; moto++; const [x, y] = qui(e); D = [x - dx, y - dy, x, y, false]; k.setPointerCapture(e.pointerId); };
     k.onpointermove = e => {
       if (!D) return; const [x, y] = qui(e);
       if (!D[4] && Math.hypot(x - D[2], y - D[3]) < 4) return;
-      D[4] = true; dx = x - D[0]; dy = y - D[1]; metti();
+      D[4] = sbirciate = true; dx = x - D[0]; dy = y - D[1]; metti();
       if (Math.floor(quota * 12) > tic) suono('piega');
       tic = Math.floor(quota * 12);
     };
@@ -2312,7 +2378,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
   function gira() { const c = inLente; if (!c) return; scopri(c); if (inLente === c) apriLente(c); }
   function scopriTutte() { chiudiLente(); coperte.clear(); suono('carta'); ordina(); mano(); disegna(); aggiornaScopri(); }
   function aggiornaScopri() {
-    const b = $('b-scopri'); if (b) b.hidden = !coperte.size;
+    const b = $('b-scopri'); if (b) b.hidden = !coperte.size; if ($('b-punta')) aggiornaPunta?.();
     if (!coperte.size && !inLente) attendono.splice(0).forEach(f => f());
   }
   /* Aspetta che le carte coperte siano state guardate (e la lente chiusa). */
@@ -2334,9 +2400,10 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     for (const b of bott) $('b-' + b.id).onclick = b.f;
   }
   const attesa = t => { $('azioni').innerHTML = `<div class="scelte"><p>${t}</p></div>`; };
+  let rottura = null;
   function pulsanteCambio() {
     const b = $('b-cambia');
-    if (b && unaSola) { b.textContent = `Cambia per ${eu(P.cip)}`; b.disabled = !scelte.size; } else if (b) b.textContent = scelte.size ? `Cambia ${scelte.size === 1 ? 'una carta' : scelte.size + ' carte'}` : 'Servito';
+    if (b && unaSola) { b.textContent = `Cambia per ${eu(P.cip)}`; b.disabled = !scelte.size; } else if (b) b.textContent = scelte.size ? rottura?.() ? "Rompo l'apertura" : `Cambia ${scelte.size === 1 ? 'una carta' : scelte.size + ' carte'}` : 'Servito';
   }
   function domanda(tipo, x) {
     return new Promise(ok => {
@@ -2378,12 +2445,12 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       if (BUI[tipo]) return pulsanti({ buio: 'Sei il primo di mano: vuoi aprire al buio, prima di vedere le carte?', controbuio: 'C\'è il buio: puoi raddoppiare con il controbuio, prima di vedere le carte.', over: 'C\'è il controbuio: puoi raddoppiare ancora con l\'over, prima di vedere le carte.' }[tipo], [
         { id: 'no', t: 'No, dai le carte', c: 'ok', f: () => fine(false) }, { id: 'si', t: `${BUI[tipo]} ${eu(x.costo)}`, f: () => fine(true) }]);
       if (tipo === 'cambio') {
-        sceglie = true; scelte.clear();
+        sceglie = true; scelte.clear(); rottura = x.apre ? () => Motore.rompe(x.apre, io.mano.filter(c => !scelte.has(c)), x.soglia) : null;
         if (!zitto()) Motore.scarto(io.mano, P.low).forEach(i => scelte.add(io.mano[i]));
         mano();
         pulsanti(zitto() ? 'Tocca le carte da cambiare.' : 'Tocca le carte da cambiare. Ti ho già segnato lo scarto più comune.', [
           { id: 'nulla', t: 'Tieni tutto', c: 'no', f: () => { scelte.clear(); mano(); pulsanteCambio(); } },
-          { id: 'cambia', t: '', c: 'ok', f: () => { sceglie = false; const r = io.mano.map((c, i) => (scelte.has(c) ? i : -1)).filter(i => i >= 0); scelte.clear(); mano(); fine(r); } }]);
+          { id: 'cambia', t: '', c: 'ok', f: () => { sceglie = false; rottura = null; const r = io.mano.map((c, i) => (scelte.has(c) ? i : -1)).filter(i => i >= 0); scelte.clear(); mano(); fine(r); } }]);
         return pulsanteCambio();
       }
       const scopri = { id: 'scopri', t: 'Scopri', f: scopriTutte };
@@ -2396,18 +2463,18 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       if (primo) bott.push({ id: 'passo', t: 'Passo', c: 'no', f: () => fine({ a: 'passo' }) });
       else if (chiede) bott.push({ id: 'passo', t: 'Passo', c: 'no', f: () => fine({ a: 'passo' }) }, { id: 'vedo', t: chiede === io.fiches ? `Vedo con il resto, ${eu(chiede)}` : `Vedo ${eu(chiede)}`, c: x.max ? '' : 'ok', f: () => fine({ a: 'vedo' }) });
       else if (tipo === 'giro') bott.push({ id: 'passo', t: 'Passo', c: 'no', f: () => fine({ a: 'passo' }) }, { id: 'parol', t: 'Paròl', f: () => fine({ a: 'parol' }) });
-      else bott.push({ id: 'parol', t: tipo === 'dopo' ? 'Paròl' : 'Sto', c: 'no', f: () => fine({ a: 'parol' }) });
+      else bott.push({ id: 'parol', t: PAROLA[x.verso] || (tipo === 'dopo' ? 'Paròl' : 'Sto'), c: 'no', f: () => fine({ a: 'parol' }) });
       let extra = '';
       if (x.max) {
         const step = v => Math.max(x.min, Math.min(x.max, Motore.aCip(v)));
         let q = step(primo ? x.max / 2 : x.piatto / 2);
         extra = `<div class="riga2 p"><button type="button" data-q="${x.min}">Cip</button><button type="button" data-q="${step(x.max / 2)}">Metà</button><button type="button" data-q="${x.max}">${tuttoQ ? 'Resto' : 'Piatto'}</button>${x.max > x.min ? `<input type="range" id="quanto" aria-label="Quanto punti" min="${x.min}" max="${x.max}" step="10" value="${q}">` : ''}</div>`;
-        bott.push({ id: 'punta', t: '', c: 'ok', f: () => fine({ a: 'punta', q }) });
+        bott.push({ id: 'punta', t: '', c: 'ok', f: () => fine({ a: 'punta', q, ...(tipo === 'dopo' && nonViste() ? { nonviste: true } : {}) }) });
         pulsanti('', bott, extra);
-        const agg = () => { $('b-punta').textContent = `${verbo} ${eu(q)}`; if ($('quanto')) $('quanto').value = q; };
+        const agg = () => { const buia = tipo === 'dopo' && nonViste(); $('b-punta').textContent = `${verbo}${buia ? ' al buio' : ''} ${eu(q)}`; if ($('quanto')) $('quanto').value = q; };
         $('azioni').querySelectorAll('[data-q]').forEach(b => { b.onclick = () => { q = +b.dataset.q; agg(); }; });
         if ($('quanto')) $('quanto').oninput = e => { q = +e.target.value; agg(); };
-        agg();
+        aggiornaPunta = agg; agg();
       } else pulsanti('', bott);
     });
   }
@@ -2436,6 +2503,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
   const chi = p => (p.umano ? 'Tu' : p.nome), a = p => (p.umano ? 'a te' : (/^A/.test(p.nome) ? 'ad ' : 'a ') + p.nome);
   const muto = () => { for (const k in fumetti) delete fumetti[k]; };
 
+  /* Alzando le carte la prima si vede subito: si spizza dalla seconda. Dopo il cambio, invece, si spizzano tutte le nuove. */
   const copri = c => c.forEach(x => coperte.add(x));
 
   async function evento(tipo, d) {
@@ -2461,14 +2529,14 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       case 'invito': suono('fiche'); voce(d.tutti ? `${passoFinale()}: tutti versano ${eu(d.q)}` : `${chi(d.p)} ${d.p.umano ? 'dai' : 'dà'} le carte e vers${d.p.umano ? 'i' : 'a'} l'invito`); disegna(); await pausa(900); break;
       case 'rientro': dice(d.p, d.si ? 'Rientro' : 'Resto fuori'); if (d.si) suono('fiche'); disegna(); await pausa(700); break;
       case 'buio': case 'controbuio': case 'over': dice(d.p, BUI[tipo] + '!', `${BUI[tipo]} di ${eu(d.q)}`); suono('fiche'); disegna(); await pausa(1300); break;
-      case 'carte': suono('carta'); if (!io.dentro) io.mano = []; copri(io.mano); mano(true); disegna(); await pausa(800); await unaAUna(true); muto(); break;
+      case 'carte': suono('carta'); if (!io.dentro) io.mano = []; copri(io.mano.slice(1)); nuoveMie = []; mano(true); disegna(); await pausa(800); await unaAUna(true); muto(); break;
       case 'mossa': {
         const { p, a, q } = d, resto = d.resto ? ', il resto!' : '';
         const t = {
-          passo: 'Passo', sto: 'Sto', parol: 'Paròl', vedo: 'Vedo' + resto,
+          passo: 'Passo', sto: 'Sto', parol: PAROLA[d.verso] || 'Paròl', vedo: 'Vedo' + resto,
           apro: d.pieno ? 'Piatto!' : d.minimo ? 'Cip' : `Apro di ${eu(q)}${resto}`,
-          punto: d.pieno ? 'Piatto!' : d.minimo ? 'Cip' : `Punto ${eu(q)}${resto}`,
-          rilancio: d.pieno ? 'Rilancio il piatto!' : `Più ${eu(q)}${resto}`
+          punto: d.buia ? `Punto al buio ${eu(q)}${resto}` : d.pieno ? 'Piatto!' : d.minimo ? 'Cip' : `Punto ${eu(q)}${resto}`,
+          rilancio: d.buia ? `Al buio, più ${eu(q)}${resto}` : d.pieno ? 'Rilancio il piatto!' : `Più ${eu(q)}${resto}`
         }[a];
         dice(p, t, a === 'apro' ? `${p.umano ? 'Hai aperto tu' : 'Ha aperto ' + p.nome}, con ${eu(q)}` : a === 'rilancio' || a === 'punto' ? `${chi(p)}: ${t}` : undefined);
         suono(q ? 'fiche' : 'bussa');
@@ -2476,13 +2544,13 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       }
       case 'cambio': {
         const { p, n, nuove } = d;
-        note[p.i] = NUMERI[n]; dice(p, NUMERI[n], `${chi(p)}: ${NUMERI[n].toLowerCase()}`);
+        note[p.i] = NUMERI[n]; const detto = d.rotta ? `Rompo l'apertura, ${NUMERI[n].toLowerCase()}` : NUMERI[n]; dice(p, detto, `${chi(p)}: ${minusc(detto)}`);
         if (d.rimescolato) voce('Mazzo finito: si rimescolano gli scarti'); suono(n ? 'carta' : 'bussa');
-        if (p.umano) { copri(nuove); mano(true); }
+        if (p.umano) { copri(nuove); nuoveMie = [...nuove]; sbirciate = false; mano(true); }
         disegna(); await pausa(p.umano ? 500 : 850); if (p.umano) await unaAUna(false); break;
       }
       case 'completa':
-        if (d.p.umano) { copri(d.nuove); mano(true); }
+        if (d.p.umano) { copri(d.nuove); nuoveMie.push(...d.nuove); mano(true); }
         suono('carta'); voce(`${chi(d.p)}: ${d.n === 1 ? "l'ultima carta" : 'le ultime due carte'}`); disegna(); await pausa(600); if (d.p.umano) await unaAUna(false); break;
       case 'variante':
         dice(d.p, d.v.nome); voce(d.v.testo); $('voce').classList.add('lunga'); disegna();
@@ -2491,7 +2559,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       case 'dai': {
         muto(); veleNuove = []; suono('carta'); voce('');
         const mie = d.nuove.get(io) || [];
-        if (mie.length ) copri(mie); else ordina();
+        if (mie.length ) copri(mie.length === io.mano.length ? mie.slice(1) : mie); else ordina();
         mano(mie.length > 1); disegna(); await pausa(650); if (coperte.size) await unaAUna(true); break;
       }
       case 'extra':
