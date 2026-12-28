@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Poker all'italiana</title>
-<meta name="claude:search" content="Gioco di poker all'italiana a cinque carte contro da uno a cinque avversari del computer, con mazzo ridotto, apertura ai J, buio, cambio carte e paròl, più un intermezzo di teresina in diciannove varianti. Si gioca a un tavolo verde in una sala bordeaux, con avversari disegnati e carte da spizzare facendo scivolare quella di sopra, e chiamate dette a voce. Noto anche come poker tradizionale o five-card draw. Si scelgono le teresine ammesse, e la partita si salva e si carica su un altro dispositivo. Dal suo indirizzo web si gioca anche con amici veri, da uno a cinque, che entrano con un link e si disegnano la faccia.">
+<meta name="claude:search" content="Gioco di poker all'italiana a cinque carte contro da uno a cinque avversari del computer, con mazzo ridotto, apertura ai J, buio, cambio carte e paròl, più un intermezzo di teresina in tre varianti (eBay, Disgraziata, Tre vele). Si gioca a un tavolo verde in una sala bordeaux, con avversari disegnati e carte da spizzare facendo scivolare quella di sopra, e chiamate dette a voce. Noto anche come poker tradizionale o five-card draw. Si scelgono le teresine ammesse, e la partita si salva e si carica su un altro dispositivo. Dal suo indirizzo web si gioca anche con amici veri, da uno a cinque, che entrano con un link e si disegnano la faccia.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="author" content="Stefano Trocino">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,7 +52,7 @@ header button{padding:6px 12px;background:#00000038}
 .mazz{position:absolute;top:4px;right:max(0px,calc(50% - 62px));width:26px;height:26px;border-radius:50%;background:var(--ottone);color:var(--inchiostro);font-weight:700;line-height:26px;font-size:15px;box-shadow:0 2px 4px #0008}
 .pot{position:absolute;top:4px;left:max(-4px,calc(50% - 74px));background:var(--rosso);color:#fff;font-weight:700;font-size:14px;line-height:22px;padding:0 7px;border-radius:11px;border:2px solid var(--avorio);box-shadow:0 2px 4px #0008}
 .dorsi.viste{flex-wrap:wrap;justify-content:center;gap:2px;height:auto;max-width:150px}.dorsi.viste i{margin:0;width:22px;height:31px}.dorsi.viste span{width:22px;height:31px;border-radius:3px;background:var(--avorio);color:#1d1a1c;font-weight:700;font-size:15px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.dorsi.viste .r{color:var(--rosso)}.dorsi.viste svg{width:11px;height:11px}
-.prob{background:#25406e;color:#fff;font:700 14px/20px "Barlow Semi Condensed","Arial Narrow",sans-serif;padding:0 6px;border-radius:6px;border:1px solid #a9c3ee;font-variant-numeric:tabular-nums;white-space:nowrap}.posto .prob{position:absolute;right:-14px;top:-15px;z-index:4}#io .prob{font-size:17px;line-height:24px;padding:0 9px}
+
 .fumetto{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:3;background:var(--avorio);color:var(--inchiostro);font-weight:700;padding:4px 11px;border-radius:14px;white-space:nowrap;box-shadow:0 3px 8px #0008;animation:su .18s ease-out}
 .fumetto::after{content:"";position:absolute;left:50%;top:-7px;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--avorio);border-top:0}
 @keyframes su{from{opacity:0;transform:translate(-50%,8px)}}
@@ -114,7 +114,7 @@ dialog .fine{position:sticky;bottom:-18px;background:var(--avorio);padding:12px 
 dialog button{background:var(--rosso);color:#fff}dialog button.sec{background:#e5d8bd;color:var(--inchiostro)}
 dialog .p{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-top:1px solid #d9c9a8;padding:5px 0;font-size:17px}
 dialog .mini span{background:#fff;border:1px solid #cdbb95}
-#lente{background:none;box-shadow:none;color:var(--avorio);text-align:center;padding:8px;overflow:visible;max-width:520px}#lente p{font-size:20px;font-weight:700;margin:0 0 4px}#lente .riga2 button{font-size:17px}#carta-grande{display:block;margin:auto;height:min(62vh,130vw,560px);aspect-ratio:128/168;max-width:100%;touch-action:none;cursor:grab;overflow:visible;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 12px 20px #0009)}#carta-grande:active{cursor:grabbing}
+#lente{background:none;box-shadow:none;color:var(--avorio);text-align:center;padding:8px;overflow:visible;max-width:min(900px,100vw)}#lente p{font-size:20px;font-weight:700;margin:0 0 4px}#lente .riga2 button{font-size:17px}#carta-grande{display:block;margin:auto;height:min(62vh,calc((100vw - 24px)/var(--r,1)),560px);aspect-ratio:var(--r,1);touch-action:none;cursor:grab;overflow:visible;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 12px 20px #0009)}#carta-grande:active{cursor:grabbing}
 .firma{font:700 19px/1.3 "Oleo Script",cursive}dialog .firma{color:var(--rosso);font-size:20px}
 fieldset{border:0;margin:0 0 12px;padding:0}legend{font-weight:700;font-size:17px;padding:0;margin-bottom:5px}
 details{margin:0 0 12px}summary{cursor:pointer;padding:9px 0;font-size:17px}details[open] summary{margin-bottom:4px}details .riga2{margin-top:8px;justify-content:flex-start}
@@ -167,11 +167,11 @@ header{position:absolute;inset:0 0 auto;padding:calc(var(--h)*1.4) calc(var(--w)
 .posto.alto .fumetto{left:auto;right:calc(100% - var(--w)*1.4);top:calc(var(--h)*-11.5);transform:none;animation:none}
 .posto .fumetto::after,.teresina .posto .fumetto::after{top:50%;margin:-6px 0 0;border:6px solid transparent}.posto.sx .fumetto::after{left:-12px;border-right-color:var(--avorio)}.posto.dx .fumetto::after,.posto.alto .fumetto::after{left:100%;border-left-color:var(--avorio)}
 .posto.sx .gioca,.posto.dx .gioca{align-self:flex-end;min-height:calc(var(--h)*17);justify-content:center}
-.posto.alto .prob{right:auto;left:calc(var(--h)*-3)}
+
 #io{max-width:100%}#tu,#tu>*{flex:none}#punto{min-width:0}.posto.sx .mazz{right:auto;left:calc(50% - var(--h)*10.500);top:calc(var(--h)*5)}#punto{overflow:hidden;text-overflow:ellipsis}#mano .carta.via,#mano .scelta{z-index:1}
 .posto.alto .targa b,.posto.alto .targa span{display:inline;margin:0 3px}
 #tu svg.viso{width:calc(var(--h)*11);height:calc(var(--h)*11);margin:calc(var(--h)*-4) -4px 0 0}
-.posto .mazz{top:0;right:calc(50% - var(--h)*10.500)}.posto .pot{top:0;left:calc(50% - var(--h)*12)}.posto .prob{top:auto;bottom:calc(100% - 3px);right:calc(var(--h)*-3);font-size:clamp(13px,calc(var(--h)*2.3),20px);line-height:1.4}
+.posto .mazz{top:0;right:calc(50% - var(--h)*10.500)}.posto .pot{top:0;left:calc(50% - var(--h)*12)}
 #centro{position:absolute;left:calc(var(--w)*23);right:calc(var(--w)*23);top:calc(var(--h)*19.500);bottom:calc(var(--h)*33.500);padding:0;z-index:1}
 .senzalto #centro{top:calc(var(--h)*13)}
 #piatto{font-size:clamp(28px,calc(var(--h)*7),64px)}.teresina #piatto{font-size:clamp(20px,calc(var(--h)*4.6),42px)}#piatto small{font-size:clamp(14px,calc(var(--h)*2.5),22px)}
@@ -193,14 +193,14 @@ dialog{max-height:94%;max-width:860px}
 @media (min-aspect-ratio:5/4) and (max-height:560px){
 #mano .carta.scelta{transform:translateY(-5px)}
 header h1{font-size:19px}header button{font-size:14px;padding:2px 9px;min-height:36px}.mini span{width:22px;height:29px}.riga{padding:2px 7px}#esito{gap:3px}#esito h2{font-size:21px}#pila{display:none}
-.dorsi.viste{max-width:66px}.mazz{width:21px;height:21px;line-height:21px;font-size:13px}.pot{font-size:12px;line-height:17px;padding:0 5px}#io .prob{font-size:14px;line-height:20px}#io{gap:8px}
+.dorsi.viste{max-width:66px}.mazz{width:21px;height:21px;line-height:21px;font-size:13px}.pot{font-size:12px;line-height:17px;padding:0 5px}#io{gap:8px}
 dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px;padding:8px 0 12px}fieldset{margin-bottom:9px}
 #io .targa b,#io .targa span,.convele #punto,#punto{font-size:13px}#io .targa{padding:1px 6px 2px}#io{gap:6px;top:calc(var(--h)*66.5);left:calc(var(--w)*13);right:calc(var(--w)*13)}#tu{gap:6px!important}#tu svg.viso{width:34px;height:34px;margin:-8px -3px 0 0}
 #azioni .scelte button,#azioni .riga2.p button{min-height:40px;padding:2px 6px}#azioni .riga2.p,#azioni .scelte{bottom:calc(var(--h)*1.2);gap:4px}#azioni .scelte .riga2{gap:4px}#azioni p{font-size:13px;line-height:1.1}
 .riga{grid-template-columns:78px auto minmax(0,1fr);gap:6px;padding:1px 6px;font-size:13px;line-height:1.05}#esito p{font-size:13px}.mini span{width:20px;height:25px;font-size:13px}#esito h2{font-size:19px}
 #centro{top:calc(var(--h)*21.5);left:calc(var(--w)*22);right:calc(var(--w)*22)}#esito{gap:2px}.mini span{height:24px}
 .dorsi.viste:has(>:nth-child(7)){max-width:88px}.posto.alto .dorsi.viste{max-width:112px}.posto.alto{align-items:flex-start}
-#lente{max-width:100%;max-height:100%;padding:0}#lente[open]{display:grid;grid-template-columns:auto 210px;grid-template-rows:1fr auto;justify-content:center;gap:0 min(26vh,12vw)}#lente #carta-grande{grid-row:1/3;height:94vh}#lente p{align-self:end;margin-bottom:12px}#lente .riga2{align-self:start;flex-direction:column;margin-bottom:auto}#lente .riga2 button{width:100%}
+#lente{max-width:100%;max-height:100%;padding:0}#lente[open]{display:grid;grid-template-columns:auto 210px;grid-template-rows:1fr auto;justify-content:center;gap:0 14px}#lente #carta-grande{grid-row:1/3;height:min(94vh,calc((100vw - 300px)/var(--r,1)))}#lente p{align-self:end;margin-bottom:12px}#lente .riga2{align-self:start;flex-direction:column;margin-bottom:auto}#lente .riga2 button{width:100%}
 }
 
 /* ---- Tavolo in rete ---- */
@@ -235,11 +235,22 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
 .fumetto.battuta{animation:none}.fumetto.battuta .cita{display:inline;font-size:inherit}
 @media (max-width:600px) and (max-aspect-ratio:1249/1000){.inrete header h1{display:none}.inrete header{justify-content:flex-end}.posto:first-child:not(:only-child) .battuta{left:0;transform:none}.posto:last-child:not(:only-child) .battuta{left:auto;right:0;transform:none}}
 
+/* Chat audio */
+#apri-voce{display:none}.inrete #apri-voce{display:block}#mic{display:grid;place-items:center;padding:0;width:42px;min-width:42px;background:#12694f}#mic[hidden]{display:none}#mic[aria-pressed=false]{background:var(--rosso)}#mic[aria-pressed=true] .no{display:none}
+.posto.invoce .targa::after{content:"";position:absolute;left:-15px;top:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:#12694f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='4' width='6' height='10' rx='3' fill='white'/%3E%3Cpath d='M6.500 11.500a5.500 5.500 0 0 0 11 0M12 17v3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/16px no-repeat;z-index:3;box-shadow:0 1px 3px #0008}
+.posto.invoce.muto .targa::after{background-color:var(--rosso)}.posto.invoce.muto .targa::before{content:"";position:absolute;left:-6px;top:calc(50% - 9px);width:2px;height:18px;background:#fff;transform:rotate(-45deg);z-index:4}
+.posto.voce .targa{border-color:#5fe0a8;box-shadow:0 0 0 4px #5fe0a866}
+#voci select{display:block;width:100%;margin-top:4px;padding:10px;border:2px solid #b9a985;border-radius:10px;background:#fffdf6;font-size:17px;min-height:44px}#voci #vo-errore:empty,#voci #vo-testo:empty{display:none}#vo-gente{margin-bottom:12px}#vo-gente .voce b{color:#12694f;text-decoration:underline}
+#vo-livello{height:10px;border-radius:5px;background:#e5d8bd;overflow:hidden;margin:0 0 12px}#vo-livello i{display:block;height:100%;width:0;background:#12694f;transition:width .08s}
+@media (max-width:600px) and (max-aspect-ratio:1249/1000){.inrete header{gap:5px;padding-left:8px;padding-right:8px}.inrete header button{padding-left:8px;padding-right:8px}}
+@media (max-height:500px) and (min-aspect-ratio:1250/1000){.inrete header h1{display:none}.inrete #apri-voce{margin-right:auto}}
+#lente #mic{position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));height:42px;color:#fff}
+
 </style>
 </head>
 <body>
 <div id="app">
-  <header><h1>Poker all'italiana</h1><button type="button" id="apri-battute" aria-expanded="false" aria-controls="battute">Messaggi</button><button type="button" id="apri-regole">Regole</button><button type="button" id="audio">Suoni sì</button><button type="button" id="apri-nuova">Partita</button></header>
+  <header><h1>Poker all'italiana</h1><button type="button" id="mic" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15a3.500 3.500 0 0 0 3.500-3.500v-6a3.500 3.500 0 0 0-7 0v6A3.500 3.500 0 0 0 12 15z" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="no" d="M4 3l16 18" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button><button type="button" id="apri-voce">Voce</button><button type="button" id="apri-battute" aria-expanded="false" aria-controls="battute">Messaggi</button><button type="button" id="apri-regole">Regole</button><button type="button" id="audio">Suoni sì</button><button type="button" id="apri-nuova">Partita</button></header>
   <main id="tavolo">
     <div id="panno"></div>
     <div id="posti"></div>
@@ -274,19 +285,13 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
     <div class="sc" id="lista-teresine"></div>
     <div class="riga2"><button type="button" class="sec" id="t-tutte">Tutte</button><button type="button" class="sec" id="t-nessuna">Nessuna</button></div></details>
   <p id="errore-teresine" class="errore" role="alert" hidden></p>
-  <fieldset><legend>Vedere la probabilità di vincita</legend><div class="sc">
-    <label><input type="radio" name="probabilita" value="1"><span>Sì, accanto a ogni giocatore</span></label><label><input type="radio" name="probabilita" value="0"><span>No</span></label></div></fieldset>
   <fieldset><legend>Giocatori, te compreso</legend><div class="sc">
     <label><input type="radio" name="giocatori" value="2"><span>2</span></label><label><input type="radio" name="giocatori" value="3"><span>3</span></label><label><input type="radio" name="giocatori" value="4"><span>4</span></label><label><input type="radio" name="giocatori" value="5"><span>5</span></label><label><input type="radio" name="giocatori" value="6"><span>6</span></label></div></fieldset>
   <fieldset><legend>Due scale reali a confronto</legend><div class="sc">
     <label><input type="radio" name="reali" value="0"><span>Vince la più forte</span></label><label><input type="radio" name="reali" value="1"><span>Dividono sempre il piatto</span></label></div></fieldset>
-  <fieldset><legend>Carte da spizzare</legend><div class="sc">
-    <label><input type="radio" name="spizzata" value="2"><span>Sempre, una a una</span></label><label><input type="radio" name="spizzata" value="1"><span>Solo dopo il cambio</span></label><label><input type="radio" name="spizzata" value="0"><span>Mai</span></label></div></fieldset>
   <fieldset><legend>Chiamate dei giocatori (paròl, buio, vedo...)</legend><div class="sc">
     <label><input type="radio" name="chiamate" value="1"><span>A voce</span></label><label><input type="radio" name="chiamate" value="0"><span>Scritte</span></label></div>
     <p id="senza-voce" hidden>Su questo dispositivo non trovo una voce italiana, quindi le chiamate restano scritte.</p></fieldset>
-  <fieldset><legend>Ritmo</legend><div class="sc">
-    <label><input type="radio" name="ritmo" value="1.5"><span>Calmo</span></label><label><input type="radio" name="ritmo" value="1"><span>Normale</span></label><label><input type="radio" name="ritmo" value="0.45"><span>Svelto</span></label></div></fieldset>
   <p id="stat"></p>
   <p class="gira">Il tavolo è in 16:9: gira il telefono in orizzontale per vederlo grande.</p>
   <div class="fine"><button type="button" id="riprendi" hidden>Riprendi la partita</button><button type="button" id="comincia">Nuova partita</button><button type="button" class="sec" id="regole-inizio">Regole</button><button type="button" class="sec" id="chiudi-inizio" hidden>Chiudi</button></div>
@@ -313,7 +318,7 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <p data-r="nome"><label><b>Il tuo nome</b> <input type="text" id="rete-nome" maxlength="12" autocomplete="given-name" spellcheck="false"></label></p>
   <div data-r="facce" id="facce"><div id="anteprima"><div id="volto"></div><button type="button" class="sec" id="a-caso">A caso</button></div><div><b>La tua faccia</b><div id="tratti"></div><details><summary>Parti da un viso già pronto</summary><div id="pronti"></div></details></div></div>
   <div data-r="link"><label for="rete-link"><b>Link per gli amici</b></label><input type="text" id="rete-link" readonly><div class="riga2"><button type="button" id="condividi">Manda il link</button><button type="button" class="sec" id="copia">Copia il link</button></div></div>
-  <div data-r="lista"><b>Al tavolo</b><ul id="rete-lista"></ul></div>
+  <div data-r="lista"><b>Al tavolo</b><ul id="rete-lista"></ul><button type="button" class="sec" id="rete-voce">Chat audio</button></div>
   <fieldset data-r="vuoti"><legend>Posti vuoti</legend><div class="sc">
     <label><input type="radio" name="vuoti" value="1" checked><span>Li gioca il computer</span></label><label><input type="radio" name="vuoti" value="0"><span>Restano vuoti</span></label></div></fieldset>
   <p id="rete-errore" class="errore" role="alert"></p>
@@ -323,6 +328,20 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <h2 id="ti-serate">Conto delle serate</h2>
   <div id="se-corpo"></div>
   <div class="fine"><button type="button" class="sec" id="se-chiudi">Chiudi</button></div>
+</dialog>
+<dialog id="voci" aria-labelledby="ti-voci">
+  <h2 id="ti-voci">Chat audio</h2>
+  <p id="vo-testo" aria-live="polite"></p>
+  <div id="vo-gente"></div>
+  <p id="vo-errore" class="errore" role="alert"></p>
+  <div id="vo-scelte">
+    <p><label for="vo-mic"><b>Microfono</b></label><select id="vo-mic"></select></p>
+    <div id="vo-livello" role="img" aria-label="Quanto ti sente il microfono"><i></i></div>
+    <p id="vo-casse-riga"><label for="vo-casse"><b>Casse o cuffie</b></label><select id="vo-casse"></select></p>
+    <p id="vo-casse-no">Su questo dispositivo casse e cuffie si scelgono dalle impostazioni audio del dispositivo, non da qui.</p>
+    <button type="button" class="sec" id="vo-prova">Prova le casse</button>
+  </div>
+  <div class="fine"><button type="button" id="vo-entra">Entra</button><button type="button" id="vo-mic-su"></button><button type="button" class="sec" id="vo-esci">Esci dalla chat audio</button><button type="button" class="sec" id="vo-chiudi">Torna al tavolo</button></div>
 </dialog>
 <div id="striscia" role="status" hidden></div>
 <div id="avviso" role="status" hidden></div>
@@ -376,11 +395,11 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
     <li><b>Prima puntata.</b> Gli altri vedono, rilanciano o passano.</li>
     <li><b>Cambio.</b> Da una a cinque carte, o servito. Il mazziere ne dà tre per volta: chi ne chiede di più riceve le altre a fine giro.</li>
     <li><b>Seconda puntata.</b> Parla per primo chi ha aperto. Può puntare o dire paròl.</li>
-    <li><b>Confronto.</b> Vince il punto più alto. Se in gioco è rimasta almeno una persona, carte e punti li vedono tutti, anche chi ha passato. Se sono rimasti solo giocatori del computer, chi ha passato sa solo chi vince e quanto. Se passano tutti gli altri, chi vince non mostra la mano.</li>
+    <li><b>Confronto.</b> Vince il punto più alto. Se in gioco è rimasta almeno una persona, carte e punti li vedono tutti, anche chi ha passato. Se sono rimasti solo giocatori del computer, chi ha passato sa solo chi vince e quanto. Se passano tutti gli altri, chi vince non mostra la mano, a meno che debba riscuotere gli onori.</li>
     <li><b>Apertura mostrata.</b> A fine colpo tutti vedono le carte con cui si è aperto, e solo quelle, anche se chi ha aperto ha passato o ha vinto senza confronto. Con il buio non c'è apertura da mostrare.</li>
   </ul>
   <h3>Gli onori</h3>
-  <p>Nel poker normale, non nelle teresine, chi vince con un poker riceve 2,50 € da ognuno degli altri giocatori, e chi vince con una scala reale 5 €. Pagano tutti, anche chi ha passato, oltre al piatto. Se gli altri passano tutti prima del confronto, gli onori non si prendono. Chi non arriva alla quota dà quello che ha. Se più scale reali dividono il piatto, ognuna riceve gli onori da chi non ha vinto.</p>
+  <p>Nel poker normale, non nelle teresine, chi vince con un poker riceve 2,50 € da ognuno degli altri giocatori, e chi vince con una scala reale 5 €. Pagano tutti, anche chi ha passato, oltre al piatto. Sono dovuti appena qualcuno vede l'apertura o il buio, anche se poi passano tutti: in quel caso chi vince mostra le carte. Se nessuno vede, gli onori non si prendono. Chi perde la mano non prende onori. Chi non arriva alla quota dà quello che ha. Se più scale reali dividono il piatto, ognuna riceve gli onori da chi non ha vinto.</p>
   <h3>Paròl per tutti</h3>
   <p>Il piatto non si assegna. Al colpo dopo non c'è invito e si apre con i K. Chi aveva passato rientra solo versando quanto hanno messo gli altri.</p>
   <h3>Buio, controbuio e over</h3>
@@ -400,10 +419,8 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <h3>La teresina con il pot</h3>
   <p>Chi vince il primo colpo prende il pot, segnato accanto al nome. Quando tocca a lui fare le carte si gioca una mano di teresina, nella variante che sceglie. Chi la vince prende il pot, e così via. Se in tavola c'è un piatto di poker non assegnato, aspetta da parte.</p>
   <p>All'inizio puoi anche scegliere solo teresine: niente pot, e a ogni colpo decide la variante chi fa le carte.</p>
-  <p>L'invito di 0,50 € lo versa solo chi fa il mazzo. Non serve apertura: si punta, si vede, si rilancia, si passa o si bussa. Non si cambiano carte, tranne una nell'eBay. Il colore batte sempre il full, mentre tra scale reali vince la massima, poi la media, poi la minima. Con le carte comuni due punti possono essere identici: in quel caso il piatto si divide.</p>
+  <p>L'invito di 0,50 € lo versa solo chi fa il mazzo. Non serve apertura: si punta almeno un cip, si dice paròl o si passa. Se qualcuno punta, gli altri vedono, rilanciano o passano. Se in una puntata dicono tutti paròl, il colpo finisce lì e il piatto resta in palio: si rigioca una teresina con lo stesso mazziere, che sceglie di nuovo quale. Non si versa un altro invito, e chi aveva passato rientra solo versando quanto hanno messo gli altri. Il pot resta a chi ce l'ha. Non si cambiano carte, tranne una nell'eBay. Il colore batte sempre il full, mentre tra scale reali vince la massima, poi la media, poi la minima. Con le carte comuni due punti possono essere identici: in quel caso il piatto si divide.</p>
   <ul id="varianti"></ul>
-  <h3>La probabilità di vincita</h3>
-  <p>Se la attivi all'inizio, accanto a ogni giocatore compare la sua probabilità di vincere, come in tv. È calcolata solo da quello che vedi tu: le tue carte, quelle in vista e quante ne hanno cambiate gli altri. Le carte che devi ancora spizzare non contano finché non le giri, e il gioco non sbircia quelle coperte degli altri. Non tiene conto dei bluff né di quanto si punta.</p>
   <h3>Scelte di questo tavolo</h3>
   <ul>
     <li>Ognuno parte con 50 €. Un cip vale 0,50 € e ogni puntata è un multiplo del cip.</li>
@@ -415,11 +432,13 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <h3>Le voci</h3>
   <p>I giocatori dicono a voce le loro chiamate, con la voce italiana del tuo dispositivo, e chi parla si illumina. Le scritte tornano se spegni i suoni, se scegli "Scritte" all'inizio o se la voce non parte.</p>
   <h3>Giocare con altre persone</h3>
-  <p>Premi "Gioca con altre persone", apri il tavolo e manda il link: possono entrare da uno a cinque amici, ognuno dal suo telefono o computer. Ognuno scrive il suo nome e si disegna la faccia. Ognuno vede solo le sue carte e quelle scoperte, e la probabilità di vincita non compare. Il tuo punto non è scritto e il gioco non ti suggerisce che cosa scartare: lo leggi solo a fine colpo. Le carte le dà il dispositivo di chi apre il tavolo: se chiude la pagina o blocca il telefono, la partita si ferma finché non torna. Se un amico perde il collegamento, dopo venti secondi gioca il computer al posto suo, e quando torna riprende il posto. Chi arriva a partita iniziata prende il posto di un giocatore del computer al colpo dopo. Se un amico si chiama come uno dei giocatori del computer, quel nome resta a lui.</p>
+  <p>Premi "Gioca con altre persone", apri il tavolo e manda il link: possono entrare da uno a cinque amici, ognuno dal suo telefono o computer. Ognuno scrive il suo nome e si disegna la faccia. Ognuno vede solo le sue carte e quelle scoperte. Il tuo punto non è scritto e il gioco non ti suggerisce che cosa scartare: lo leggi solo a fine colpo. Le carte le dà il dispositivo di chi apre il tavolo: se chiude la pagina o blocca il telefono, la partita si ferma finché non torna. Se un amico perde il collegamento, dopo venti secondi gioca il computer al posto suo, e quando torna riprende il posto. Chi arriva a partita iniziata prende il posto di un giocatore del computer al colpo dopo. Se un amico si chiama come uno dei giocatori del computer, quel nome resta a lui.</p>
   <h3>Riprendere la serata</h3>
   <p>In rete la partita si salva da sola a ogni colpo, sul dispositivo di chi ha aperto il tavolo. Se la pagina si chiude, chi teneva il tavolo la riapre sullo stesso dispositivo, con lo stesso browser, e preme "Riprendi la serata": il link resta lo stesso e ognuno ritrova i suoi soldi, i suoi prestiti e il suo posto. Il colpo interrotto si rigioca da capo. Per chi non è ancora tornato gioca il computer. Se si comincia una partita nuova, quella interrotta si perde.</p>
   <h3>Messaggi al tavolo</h3>
   <p>In rete, con il pulsante "Messaggi" scrivi quello che vuoi, o mandi una frase pronta o un'emoji. Compare accanto alla tua faccia per qualche secondo, poi resta nell'elenco. I messaggi li vedono sempre tutti: se ti riferisci a qualcuno metti @ e il suo nome, e a lui il messaggio arriva in evidenza. Puoi scrivere anche quando hai passato. I messaggi non si salvano.</p>
+  <h3>Chat audio</h3>
+  <p>In rete, con il pulsante "Voce" ognuno decide se entrare nella chat audio. Quando entri il browser ti chiede il permesso di usare il microfono; se lo neghi puoi solo ascoltare. Il pulsante con il microfono lo spegne e lo riaccende, e da spento il dispositivo smette di ascoltare. Chi parla si illumina. Dalla stessa finestra scegli microfono e casse; dove il browser non lo permette, le casse sono quelle scelte nel dispositivo. Le chiamate dette dal gioco escono sempre dalle casse del dispositivo. Con le cuffie si sente meglio e gli altri non sentono il tuo gioco. Le voci non si registrano.</p>
   <h3>Conti e prestiti in rete</h3>
   <p>In rete ognuno vede solo il proprio conto. Quelli di tutti compaiono nella classifica finale.</p>
   <p>Quando ti restano 10 € o meno, a fine colpo puoi chiedere un prestito a un'altra persona, anche se sei rimasto a zero. Ai giocatori del computer non si può chiedere. L'altro accetta o rifiuta, e se non ha abbastanza soldi tu vedi solo un rifiuto. La richiesta e il debito li vedete solo voi due. Puoi restituire i soldi a fine colpo, tutti o in parte. Quello che manca si conta nella classifica finale. Chi resta a zero senza un prestito lascia il tavolo.</p>
@@ -427,8 +446,8 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <h3>Il conto delle serate</h3>
   <p>Ogni partita in rete arrivata alla classifica finale entra nel conto delle serate, con le cifre dei conti veri: chi ha vinto e perso ogni sera, e il totale. Le persone si riconoscono dal nome, quindi scrivete sempre lo stesso. Ogni dispositivo tiene le partite a cui ha partecipato. Quando vi ritrovate allo stesso tavolo, il dispositivo di chi lo apre e quello di ogni amico si scambiano le partite che avete fatto insieme, così se uno le ha perse le ritrova.</p>
   <h3>Spizzare</h3>
-  <p>Spizzare vuol dire scoprire una carta piano piano, per indovinarla prima di vederla tutta. Le carte arrivano coperte, sia alla distribuzione sia dopo il cambio, e si tengono unite, una sull'altra. Clicca più volte e in fretta sulla carta, o toccala se sei al telefono: a ogni colpetto quella di sopra scivola un poco, e sotto spunta subito l'angolo in alto a sinistra con il numero, poi il resto della carta. Se ti fermi, resta dov'è. Puoi anche trascinarla con il dito o con il mouse.</p>
-  <p>Un aiuto dal lato lungo: due semi sul margine sono un 5, tre un 6, un 7 o un 8, quattro un 9 o un 10. Se vedi una cornice è una figura, se non vedi nulla è un asso. Se lasci una carta coperta, toccala quando vuoi per riprenderla. All'inizio della partita puoi scegliere di spizzare solo dopo il cambio, o mai.</p>
+  <p>Spizzare vuol dire scoprire una carta piano piano, per indovinarla prima di vederla tutta. Le carte arrivano coperte, sia alla distribuzione sia dopo il cambio, e si tengono unite, una sull'altra. Clicca più volte e in fretta sulla carta, o toccala se sei al telefono: a ogni colpetto quella di sopra scivola un poco, e sotto spunta subito l'angolo in alto a sinistra con il numero, poi il resto della carta. Se ti fermi, resta dov'è. Le carte già viste restano aperte a ventaglio, così le leggi mentre scopri la prossima. Puoi anche trascinarla con il dito o con il mouse.</p>
+  <p>Un aiuto dal lato lungo: due semi sul margine sono un 5, tre un 6, un 7 o un 8, quattro un 9 o un 10. Se vedi una cornice è una figura, se non vedi nulla è un asso. Se lasci una carta coperta, toccala quando vuoi per riprenderla.</p>
   <p class="firma">Sviluppato da Stefano Trocino</p>
   <div class="fine"><button type="button" id="chiudi-regole">Ho capito</button></div>
 </dialog>
@@ -666,10 +685,10 @@ const Motore = (() => {
   class Partita {
     constructor({ giocatori, invito = 10, prestiti = false, teresine = false, realiPari = false, senza = [], evento, chiedi, rnd = Math.random }) {
       Object.assign(this, { invito, prestiti, debiti: [], teresine, realiPari, senza, evento, chiedi, rnd });
-      this.g = giocatori.map((g, i) => ({ vivo: true, dentro: false, mano: [], scarti: [], versato: 0, pagato: 0, cambiate: null, viste: new Set(), ...g, i }));
+      this.g = giocatori.map((g, i) => ({ vivo: true, dentro: false, mano: [], scarti: [], versato: 0, pagato: 0, pagatoT: 0, cambiate: null, viste: new Set(), ...g, i }));
       this.mazziere = -1; this.colpo = 0;
       this.soglia = 11; this.fondo = 0; this.senzaInvito = false;
-      this.pot = null; this.riserva = 0; this.modo = 'poker'; this.finale = null;
+      this.pot = null; this.riserva = 0; this.replica = false; this.modo = 'poker'; this.finale = null;
       this.fase = 'attesa'; this.apertore = null; this.buio = null;
     }
     get vivi() { return this.g.filter(g => g.vivo); }
@@ -733,17 +752,24 @@ const Motore = (() => {
       } else f.passo++;
     }
 
+    /* Il piatto di una teresina da rigiocare passa al poker, quando la teresina non si può più fare. */
+    unisci() {
+      this.fondo += this.riserva; this.riserva = 0; this.replica = false; this.senzaInvito = true; this.soglia = 13;
+      for (const g of this.g) { g.pagato += g.pagatoT; g.pagatoT = 0; }
+    }
+
     async smazzata() {
       if (this.finale && !this.finale.detto) { this.finale.detto = true; for (const g of this.g) Object.assign(g, { mano: [], viste: new Set() }); await this.evento('giri', { inviti: this.finale.inviti }); }
       this.colpo++;
+      if (this.replica && (this.finale || !this.g[this.mazziere].vivo || !this.g[this.mazziere].fiches)) this.unisci();
       const ancora = !!this.finale && this.finale.turno !== null; /* si ridanno le carte dello stesso colpo */
       if (this.finale) {
         const f = this.finale, { g, volte } = this.prossimoMazziere;
         this.mazziere = g.i; f.volte = volte; if (!ancora) f.turno = g.i; else this.senzaInvito = true;
-      } else this.mazziere = this.dopo(this.mazziere, g => g.vivo)[0].i;
+      } else if (!this.replica) this.mazziere = this.dopo(this.mazziere, g => g.vivo)[0].i;
       if (this.pot !== null && !this.g[this.pot].vivo) this.pot = null;
       /* teresine: 0 mai, 1 con il pot, 2 a ogni colpo */
-      if (!this.finale && (this.teresine === 2 || (this.teresine && this.pot === this.mazziere)) && await this.teresina()) return;
+      if (!this.finale && (this.replica || this.teresine === 2 || (this.teresine && this.pot === this.mazziere)) && await this.teresina()) return;
       const n = this.vivi.length, maz = this.g[this.mazziere];
       this.modo = 'poker';
       this.low = 11 - n; this.cip = CIP;
@@ -751,7 +777,7 @@ const Motore = (() => {
       let invito = tutti ? this.finale.inviti[this.finale.passo] : this.invito;
       if (tutti) this.soglia = 13; /* nei giri e nei colpi si apre sempre con almeno una coppia di K */
       const nuovo = !this.fondo;
-      this.apertore = this.buio = null; this.prova = null; this.fase = 'invito';
+      this.apertore = this.buio = null; this.prova = null; this.vista = false; this.fase = 'invito';
       for (const g of this.g) Object.assign(g, { dentro: g.vivo, mano: [], scarti: [], versato: 0, cambiate: null, alBuio: false, finta: false, perso: false, quota: ancora ? g.quota : 0, viste: new Set() });
       await this.evento('inizio', { n });
 
@@ -786,6 +812,7 @@ const Motore = (() => {
         for (const [k, tipo, min] of [[0, 'buio', 3], [1, 'controbuio', 4], [2, 'over', 4]]) {
           const p = ord[k];
           if (n < min || !p || p.i === this.mazziere || p.fiches < costo || !await this.chiedi(p, tipo, { costo })) break;
+          if (k) this.vista = true;
           this.versa(p, costo); p.alBuio = true; this.buio = this.apertore = p;
           await this.evento(tipo, { p, q: costo });
           costo *= 2;
@@ -878,8 +905,10 @@ const Motore = (() => {
         const piatto = this.piatto, resta = p.fiches - (alto - p.versato);
         const puoAlzare = rivali && resta > 0 && !(soloVedere && !p.alBuio);
         const max = puoAlzare ? Math.min(resta, piatto + daVedere) : 0, min = Math.min(this.cip, max);
-        const m = await this.chiedi(p, tipo, { daVedere, piatto, min, max, rilanci });
+        const m = await this.chiedi(p, tipo, { daVedere, piatto, min, max, rilanci, ultimo: !coda.length });
         let a = m.a;
+        /* L'apertura, o il buio, è vista: da qui gli onori si pagano anche se poi passano tutti. */
+        if (tipo === 'prima' && p !== this.apertore && a !== 'passo') this.vista = true;
         if (a === 'punta' && max) {
           const q = Math.max(min, Math.min(max, m.q));
           this.versa(p, daVedere + q);
@@ -892,7 +921,8 @@ const Motore = (() => {
         if (daVedere) {
           if (a === 'passo') { p.dentro = false; await this.evento('mossa', { p, a }); }
           else { this.versa(p, daVedere); await this.evento('mossa', { p, a: 'vedo', q: daVedere, resto: !p.fiches }); }
-        } else await this.evento('mossa', { p, a: { dopo: 'parol', giro: 'busso' }[tipo] || 'sto' });
+        } else if (tipo === 'giro' && a === 'passo') { p.dentro = false; await this.evento('mossa', { p, a }); }
+        else await this.evento('mossa', { p, a: tipo === 'prima' ? 'sto' : 'parol' });
       }
       return mossa;
     }
@@ -974,9 +1004,10 @@ const Motore = (() => {
       const versati = this.g.map(g => g.versato);
       for (const g of this.g) { g.versato = 0; g.pagato = 0; g.quota = 0; }
       this.soglia = 11; this.senzaInvito = false; this.fase = 'fine';
-      /* Solo se si arriva al confronto. Pagano tutti gli altri al tavolo, anche chi ha passato; chi non arriva alla quota dà quello che ha. */
+      /* Basta che qualcuno abbia visto l'apertura o il buio, anche se poi ha passato: in quel caso chi vince mostra le carte.
+         Pagano tutti gli altri al tavolo, anche chi ha passato; chi non arriva alla quota dà quello che ha. */
       const onori = [];
-      for (const g of mostra ? vincenti : []) {
+      for (const g of mostra || this.vista ? vincenti : []) {
         const quota = ONORI[g.valore?.cat];
         if (!quota) continue;
         const da = turni.filter(p => p.vivo && !vincenti.includes(p) && p.fiches > 0).map(p => ({ p, q: Math.min(quota, p.fiches) }));
@@ -989,7 +1020,7 @@ const Motore = (() => {
       const pot = this.teresine && !this.finale && this.pot === null ? primo : null;
       if (pot) this.pot = primo.i;
       this.avanza(true);
-      await this.evento('vince', { pot, primo, divisi, vinte, resa, onori, mostra, chi: in_, palese: palese(in_, mostra), apertura: this.prova, usciti, versati });
+      await this.evento('vince', { pot, primo, divisi, vinte, resa, onori, scopre: !mostra && onori.length ? primo : null, mostra, chi: in_, palese: palese(in_, mostra), apertura: this.prova, usciti, versati });
       await this.esce(usciti);
     }
   }
@@ -1071,47 +1102,15 @@ const Teresina = (M => {
      carte: quante ne ha ognuno alla fine; pos: posizione [x, y] delle carte comuni;
      gruppi: quali carte comuni si possono usare insieme alle proprie. */
   const file = (n, y) => Array.from({ length: n }, (_, i) => [i, y]);
-  const albero = (x, righe) => righe.flatMap((n, y) => Array.from({ length: n }, (_, i) => [x + i - (n - 1) / 2, y]));
   const VARIANTI = [
-    { id: 'classica', nome: 'Classica', testo: 'Una carta coperta e una scoperta, poi altre tre scoperte una per volta. Si punta dopo ogni carta.', carte: 5, vista: true, gioca: base },
-    { id: 'scelta', nome: 'Coperta a scelta', testo: 'Cinque carte coperte. A ogni giro ognuno sceglie quale mostrare, finché ne resta una sola coperta.', carte: 5, vista: true, gioca: async t => { await t.dai(5); for (let i = 0; i < 4; i++) { await t.mostra(); await t.punta('vista'); } } },
-    { id: 'vela', nome: 'Con la vela', testo: 'Come la classica, più una carta comune coperta al centro, la vela. Si scopre alla fine, con un ultimo giro di puntate, e ognuno può usarla al posto di una delle sue.', carte: 5, vista: true, pos: [[0, 0]], gioca: async t => { await base(t); await t.vele([0]); await t.punta('vista'); } },
-    { id: 'quinta', nome: 'Vela come quinta carta', testo: 'Quattro carte a testa e la vela è la quinta di tutti.', carte: 4, vista: true, pos: [[0, 0]], gioca: async t => { await base(t, 2); await t.vele([0]); await t.punta('vista'); } },
-    { id: 'jolly', nome: 'Con i jolly', testo: 'Come la classica, ma chi fa le carte sceglie un valore: quelle quattro carte sono jolly. Cinque carte uguali battono tutto.', carte: 5, vista: true, jolly: true, gioca: base },
-    { id: 'crociera', nome: 'Crociera', testo: 'Cinque carte coperte a testa e una croce di cinque sul tavolo. Se ne gira una per fila e si punta, poi altre due e si punta, per ultima quella al centro. Il punto si fa con tutte le tue carte più una delle due linee della croce.', carte: 5, pos: [[0, 1], [2, 1], [1, 0], [1, 2], [1, 1]], gruppi: [[0, 4, 1], [2, 4, 3]], peso: 112, gioca: async t => { await t.dai(5); await croce(t, 'mano'); } },
     { id: 'ebay', nome: 'eBay', testo: 'Cinque carte coperte a testa e un giro di puntate. Chi vuole ne cambia una pagando un cip. Poi si gira la croce: una carta per fila e si punta, altre due e si punta, per ultima quella al centro. Metà piatto va al punto migliore con la riga orizzontale, metà a quello con la verticale. Se i vincitori sono due, il pot va a chi ha il punto più alto.', carte: 5, extraTesta: 1, pos: [[0, 1], [2, 1], [1, 0], [1, 2], [1, 1]], linee: [[0, 4, 1], [2, 4, 3]], nomiLinee: ['Orizzontale', 'Verticale'], peso: 112, gioca: async t => { await t.dai(5); await t.punta('apertore'); await t.cambiaUna(); await croce(t, 'apertore'); } },
     { id: 'missile', nome: 'Disgraziata', testo: 'Cinque carte coperte a testa. Sul tavolo tre carte sopra e tutte le restanti del mazzo sotto. Si girano una sopra e tre sotto, poi ancora una e tre, poi l\'ultima sopra e il resto sotto, puntando ogni volta. Si fanno due punti, uno con le carte di sopra e uno con quelle di sotto: metà piatto per linea, tutto a chi le vince entrambe. Se i vincitori sono due, il pot va a chi vince sopra.', carte: 5, nomiLinee: ['Sopra', 'Sotto'], potLinea: 0, righe: ['Sopra', 'Sotto'], pos: [], adatta: missile, gioca: async t => { await t.dai(5); for (const i of t.v.ordine) { await t.vele(i); await t.punta('apertore'); } } },
-    { id: 'bari', nome: 'Tre vele di Bari', testo: 'Due carte coperte: scegli quale mostrare, poi ne arriva un\'altra e scegli ancora, fino a quattro scoperte. Alla fine si girano tre vele.', carte: 5, vista: true, pos: file(3, 0), gruppi: [[0, 1, 2]], peso: 56, gioca: async t => {
-      await t.dai(2); await t.mostra(); await t.punta('mano');
-      for (let i = 0; i < 3; i++) { await t.dai(1); await t.mostra(); await t.punta('vista'); }
-      for (let i = 0; i < 3; i++) { await t.vele([i]); await t.punta('vista'); } } },
-    { id: 'messicana', nome: 'Messicana', testo: 'Cinque carte coperte a testa, che solo tu puoi guardare. A ogni giro ognuno ne gira una a caso e si punta. L\'ultima si gira al confronto.', carte: 5, vista: true, gioca: messicana },
-    { id: 'brivido', nome: 'Batticuore', testo: 'Detta anche brivido o scannaporco. Cinque carte che nemmeno tu puoi guardare. Il primo ne gira una e punta, poi a turno si girano finché non si supera il punto in tavola. Chi non ci riesce è fuori.', carte: 5, vista: true, cieca: true, gara: true, gioca: brivido },
-    { id: 'siluro', nome: 'Siluro', testo: 'Sette carte a testa, al massimo in quattro. I 9 sono jolly, un J scoperto dà una carta in più, un 10 scoperto costringe a pagare il piatto o uscire.', carte: 7, vista: true, max: 4, extra: 4, valoreJolly: 9, peso: 90, gioca: siluro },
-    { id: 'ascensore3', nome: 'Ascensore', testo: 'Due file di tre carte e un ascensore in mezzo. Si gira una carta per fila e si punta, per ultimo l\'ascensore. Il punto si fa con tutte le tue carte più due allineate e l\'ascensore.', carte: 5, pos: [...file(3, 0), ...file(3, 2), [1, 1]], gruppi: [[0, 3, 6], [1, 4, 6], [2, 5, 6]], ordine: [[0, 3], [1, 4], [2, 5], 6], peso: 168, gioca: scale },
-    { id: 'ascensore4', nome: 'Ascensore doppio', testo: 'Due file di quattro e due ascensori. Si gira una carta per fila e si punta, per ultimi gli ascensori. Il punto si fa con tutte le tue carte più due allineate e i due ascensori.', carte: 5, pos: [...file(4, 0), ...file(4, 2), [1, 1], [2, 1]], gruppi: [[0, 4, 8, 9], [1, 5, 8, 9], [2, 6, 8, 9], [3, 7, 8, 9]], ordine: [[0, 4], [1, 5], [2, 6], [3, 7], [8, 9]], peso: 504, gioca: scale },
-    { id: 'buoni', nome: 'Buoni o cattivi', testo: 'Una fila di belle e una di brutte. Le tue carte dello stesso valore di una brutta si scartano, e anche una bella uguale a una brutta non vale più. Il punto è di quattro carte, tra le tue rimaste e le belle.', carte: 5, punto: 4, pos: [...file(4, 0), ...file(4, 1)], righe: ['Belle', 'Brutte'], ordine: [[0, 4], [1, 5], [2, 6], [3, 7]], peso: 100, gioca: scale },
-    { id: 'brianza', nome: 'Ascensore Brianza', testo: 'Una fila sola con un ascensore per lato. Il punto si fa con tutte le tue carte più una riga: ascensore, carta della fila, ascensore.', carte: 5, pos: [[1, 0], [1, 1], [1, 2], [0, 1], [2, 1]], gruppi: [[0, 3, 4], [1, 3, 4], [2, 3, 4]], ordine: [0, 1, 2, 3, 4], peso: 168, gioca: scale },
-    { id: 'alberaccio', nome: 'Alberaccio', testo: 'Un albero da sei vele e uno da tre. Chi vince il primo e chi vince il secondo si sfidano su un ultimo albero. Se è la stessa persona, prende tutto.', carte: 5, pos: [...albero(1, [1, 2, 3]), ...albero(3.6, [1, 2]), ...albero(5.8, [1, 2])], alberi: [[0, 1, 2, 3, 4, 5], [6, 7, 8]], finale: [9, 10, 11], ordine: [0, [1, 2], [3, 4, 5], 6, [7, 8]], peso: 574, gioca: scale },
-    { id: 'alberato', nome: 'Alberato', testo: 'Tre alberelli da tre vele. Chi ne vince almeno uno va all\'albero finale, e lì il punto migliore prende il piatto.', carte: 5, pos: [...albero(.5, [1, 2]), ...albero(2.7, [1, 2]), ...albero(4.9, [1, 2]), ...albero(7.1, [1, 2])], alberi: [[0, 1, 2], [3, 4, 5], [6, 7, 8]], finale: [9, 10, 11], ordine: [0, [1, 2], 3, [4, 5], 6, [7, 8]], peso: 224, gioca: scale },
-    { id: 'torre', nome: 'Torre', testo: 'Una torre di undici carte. Dalla fila di quattro ne puoi usare due, da quella di tre due, dalle altre una per fila.', carte: 5, pos: albero(1.5, [1, 1, 2, 3, 4]), torre: [[[7, 8, 9, 10], 2], [[4, 5, 6], 2], [[2, 3], 1], [[1], 1], [[0], 1]], ordine: [[7, 8, 9, 10], [4, 5, 6], [2, 3], 1, 0], peso: 3700, gioca: scale }
+    { id: 'trevele', nome: 'Tre vele', testo: 'Cinque carte coperte a testa e tre vele coperte sul tavolo. Si punta sulle carte in mano, poi si girano le vele una alla volta e si punta dopo ognuna. Il punto è il migliore di cinque carte, scelte tra le tue cinque e le tre vele.', carte: 5, pos: file(3, 0), peso: 56, gioca: async t => { await t.dai(5); await t.punta('apertore'); for (let i = 0; i < 3; i++) { await t.vele([i]); await t.punta('apertore'); } } }
   ];
 
   /* Croce: una carta della riga e una della colonna, si punta; altre due, si punta; per ultima il centro. */
   async function croce(t, come) {
     for (const i of [[0, 2], [1, 3], [4]]) { await t.vele(i); await t.punta(come); }
-  }
-  async function base(t, altre = 3) {
-    await t.dai(1); await t.dai(1, true); await t.punta('vista');
-    for (let i = 0; i < altre; i++) { await t.dai(1, true); await t.punta('vista'); }
-  }
-  async function messicana(t) {
-    await t.dai(5);
-    for (let i = 0; i < 5; i++) {
-      if (t.P.inGioco.length < 2) return;
-      for (const p of t.P.dopo(t.P.mazziere, g => g.dentro)) await t.gira(p, true);
-      if (i < 4) await t.punta('vista');
-    }
   }
   /* Sotto vanno tutte le carte che restano nel mazzo: il loro numero dipende dai giocatori. */
   function missile(n, low) {
@@ -1121,33 +1120,6 @@ const Teresina = (M => {
     let c = 1; for (let i = 0; i < 5; i++) c = c * (5 + sotto - i) / (i + 1);
     return { pos, ordine, linee: [[0, 1, 2], pos.map((_, i) => i).slice(3)], peso: 56 + c };
   }
-  async function scale(t) {
-    await t.dai(5); await t.punta('apertore');
-    for (const o of t.v.ordine) { await t.vele([].concat(o)); await t.punta('apertore'); }
-    if (t.v.alberi) await t.finalisti();
-  }
-  async function siluro(t) {
-    await t.dai(2); await t.dai(1, true); await t.effetti(); await t.punta('vista');
-    for (let i = 0; i < 3; i++) { await t.dai(1, true); await t.effetti(); await t.punta('vista'); }
-    await t.dai(1); await t.punta('vista');
-  }
-  async function brivido(t) {
-    await t.dai(5);
-    const P = t.P, val = g => punteggio([...g.viste], g.viste.size, P.low, 0, g.viste.size === 5);
-    const alla = new Set(); /* scale reali alla pari con quella in testa, se il tavolo le fa dividere */
-    let capo = P.dopo(P.mazziere, g => g.dentro)[0];
-    await t.gira(capo); await t.punta(capo);
-    while (P.inGioco.length > 1) {
-      if (!capo.dentro) capo = P.inGioco.reduce((a, b) => (val(b) > val(a) ? b : a));
-      const p = P.dopo(capo.i, g => g.dentro && g !== capo && !alla.has(g))[0], quota = val(capo);
-      if (!p) break;
-      while (p.viste.size < 5 && !(p.viste.size && val(p) > quota)) await t.gira(p);
-      if (val(p) > quota) { capo = p; await P.evento('supera', { p, s: val(p) }); await t.punta(p); }
-      else if (vale(t.v, quota) === REALE && vale(t.v, val(p)) === REALE && t.v.realiPari) { alla.add(p); await P.evento('pareggia', { p, s: val(p) }); await t.punta(p); }
-      else { p.dentro = false; p.perso = true; await P.evento('cade', { p }); }
-    }
-  }
-
   /* ---- Combinazioni ammesse ---- */
   const B = [];
   function combo(pool, k, da, len, cb) {
@@ -1157,40 +1129,16 @@ const Teresina = (M => {
   /* com: carte comuni, con undefined al posto di quelle ancora coperte. */
   function migliore(v, mie, com, low, jolly, gruppo = null, traccia = false) {
     let s = -1, carte = null;
-    const n = v.punto || 5, prova = len => { const x = punteggio(B, len, low, jolly); if (x > s) { s = x; if (traccia) carte = B.slice(0, len); } };
+    const n = 5, prova = len => { const x = punteggio(B, len, low, jolly); if (x > s) { s = x; if (traccia) carte = B.slice(0, len); } };
     const note = i => i.map(j => com[j]).filter(Boolean);
     if (gruppo) combo([...mie, ...note(gruppo)], n, 0, 0, prova);
-    else if (v.torre) {
-      const riga = (i, len) => {
-        if (i === v.torre.length) return void combo(mie, 5 - len, 0, len, prova);
-        const [idx, max] = v.torre[i], r = note(idx);
-        for (let k = 0; k <= Math.min(max, r.length, 5 - len); k++) combo(r, k, 0, len, l => riga(i + 1, l));
-      };
-      riga(0, 0);
-    } else if (v.id === 'buoni') {
-      /* Una bella uguale a una brutta, uscita prima o dopo, non vale più per nessuno. */
-      const brutte = note([4, 5, 6, 7]), buona = c => !brutte.some(b => b.r === c.r);
-      const pool = [...mie, ...note([0, 1, 2, 3])].filter(buona), k = Math.min(n, pool.length);
-      if (!k) { s = 0; carte = []; } else combo(pool, k, 0, 0, len => { const x = punteggio(B, len, low, 0, len === n); if (x > s) { s = x; if (traccia) carte = B.slice(0, len); } });
-    } else if (v.gruppi) for (const g of v.gruppi) combo([...mie, ...note(g)], n, 0, 0, prova);
     else combo([...mie, ...com.filter(Boolean)], n, 0, 0, prova);
     return traccia ? { s, carte } : s;
-  }
-  /* Vincitori degli alberi: insiemi di posizioni nell'elenco mani. */
-  function vinceAlberi(v, mani, com, low) {
-    return v.alberi.map(a => {
-      const p = mani.map(m => vale(v, migliore(v, m, com, low, 0, a))), top = Math.max(...p);
-      return p.map((x, i) => (x === top ? i : -1)).filter(i => i >= 0);
-    });
   }
   /* Punteggi confrontabili per l'assegnazione del piatto. */
   /* Se il tavolo ha scelto che le scale reali dividono sempre, ai fini del piatto valgono tutte uguale. */
   const REALE = 8 * 16 ** 6, vale = (v, s) => (v.realiPari && s >= REALE && s < REALE + 16 ** 6 ? REALE : s);
-  function classifica(v, mani, com, low, jolly) {
-    if (!v.alberi) return mani.map(m => vale(v, migliore(v, m, com, low, jolly)));
-    const f = new Set(vinceAlberi(v, mani, com, low).flat());
-    return mani.map((m, i) => vale(v, migliore(v, m, com, low, 0, f.has(i) ? v.finale : v.alberi[0])) + (f.has(i) ? 1e10 : 0));
-  }
+  const classifica = (v, mani, com, low, jolly) => mani.map(m => vale(v, migliore(v, m, com, low, jolly)));
 
   /* Quota di piatto di ciascuno: tutto al migliore, o metà per linea se la variante ha due linee. */
   function quote(v, mani, com, low, jolly) {
@@ -1225,24 +1173,20 @@ const Teresina = (M => {
   function decidi(p, tipo, x, P, rnd = Math.random) {
     const c = p.carattere;
     if (tipo === 'variante') return { id: x.lista[Math.floor(rnd() * x.lista.length)].id };
-    if (tipo === 'jolly') return x.valori[Math.floor(rnd() * x.valori.length)];
-    if (tipo === 'gira') return x.coperte[Math.floor(rnd() * x.coperte.length)];
+    if (tipo === 'rientro') return x.costo < x.piatto / x.n * (1.7 - c.prudenza * .5) && x.costo < p.fiches * .6;
     if (tipo === 'una') { /* cambia la carta meno utile, se il punto non è già fatto */
       const s = M.scarto(p.mano, P.low);
       return s.length && rnd() < .9 ? s.reduce((a, b) => (p.mano[b].r < p.mano[a].r ? b : a)) : -1;
     }
-    if (tipo === 'mostra') { /* tiene coperta la carta più utile */
-      const u = i => p.mano.filter(k => k.r === p.mano[i].r).length * 20 + p.mano[i].r;
-      return x.coperte.reduce((a, b) => (u(b) < u(a) ? b : a));
-    }
     const n = P.inGioco.length, e0 = stima(p, P, rnd);
-    if (tipo === 'dieci') return e0 > x.costo / (x.piatto + x.costo) * (.8 + c.prudenza * .4);
     const e = Math.pow(e0, 1 + .2 * x.rilanci), forza = e * n;
     const punta = f => Math.max(x.min, Math.min(x.max, M.aCip(x.min + (x.max - x.min) * f)));
     if (!x.daVedere) {
+      /* Se nessuno punta il colpo finisce lì: chi parla per ultimo spesso tiene viva la mano con un cip. */
+      if (x.max && x.ultimo && forza > .3 && rnd() < .82 + c.grinta * .16) return { a: 'punta', q: forza > 1.5 ? punta(rnd() * .3) : x.min };
       if (x.max && forza > 1.3 && rnd() < .2 + c.grinta * .5) return { a: 'punta', q: punta(rnd() * .3 + c.grinta * .3 * e) };
       if (x.max && rnd() < c.bluff * .1) return { a: 'punta', q: punta(.3 * rnd()) };
-      return { a: 'busso' };
+      return { a: 'parol' };
     }
     if (x.max && x.rilanci < 2 && forza > 1.9 && e > .5 && rnd() < c.grinta * .55) return { a: 'punta', q: punta(.2 + .5 * e * rnd()) };
     const prezzo = x.daVedere / (x.piatto + x.daVedere);
@@ -1259,8 +1203,11 @@ const Teresina = (M => {
   M.Partita.prototype.teresina = async function (sforzo) {
     const maz = this.g[this.mazziere], attivi = this.g.filter(g => g.vivo && g.fiches > 0), n = attivi.length;
     if (n < 2 || !attivi.includes(maz)) return false;
-    /* Un piatto di poker non ancora assegnato aspetta da parte. */
-    this.riserva = this.fondo; this.fondo = 0;
+    /* Un piatto di poker non ancora assegnato aspetta da parte. Dopo un paròl per tutti a teresina se ne rigioca una:
+       il suo piatto resta in palio, senza invito, e chi era fuori rientra pagando la quota. */
+    const ancora = this.replica, quota = ancora ? Math.max(...this.g.map(g => g.pagatoT)) : 0;
+    this.replica = false;
+    if (!ancora) { this.riserva = this.fondo; this.fondo = 0; }
     this.modo = 'teresina'; this.fase = 'invito'; this.apertore = this.buio = this.prova = null;
     this.low = 11 - n; this.cip = this.invito;
     for (const g of this.g) Object.assign(g, { dentro: attivi.includes(g), perso: false, mano: [], viste: new Set(), scarti: [], versato: 0, cambiate: null, alBuio: false });
@@ -1274,17 +1221,22 @@ const Teresina = (M => {
     const serve = n * v.carte + (v.pos ? v.pos.length : 0) + (v.extra || 0) + n * (v.extraTesta || 0);
     while (4 * (15 - this.low) < serve) this.low--;
     t.low = this.low;
-    if (v.jolly) t.jolly = await this.chiedi(chi, 'jolly', { valori: M.mazzo(this.low).filter(c => !c.s).map(c => c.r) });
-    if (v.valoreJolly) t.jolly = v.valoreJolly;
     this.tallone = M.mescola(M.mazzo(this.low), this.rnd);
     t.comuni = (v.pos || []).map(p => ({ c: this.tallone.pop(), su: false, p }));
     await this.evento('variante', { p: chi, v, jolly: t.jolly });
     /* Come nel poker, l'invito lo versa solo chi fa il mazzo. */
-    { const q = Math.min(this.invito, maz.fiches); maz.fiches -= q; this.fondo += q; }
-    await this.evento('invito', { p: maz, tutti: false, q: this.invito });
+    if (quota) for (const p of this.dopo(this.mazziere, g => g.dentro && g.pagatoT < quota)) {
+      const costo = quota - p.pagatoT, si = p.fiches >= costo && await this.chiedi(p, 'rientro', { costo, piatto: this.fondo, n: this.inGioco.length });
+      if (si) { p.fiches -= costo; p.pagatoT += costo; this.fondo += costo; } else p.dentro = false;
+      await this.evento('rientro', { p, si, costo });
+    }
+    if (!ancora) {
+      const q = Math.min(this.invito, maz.fiches); maz.fiches -= q; this.fondo += q;
+      await this.evento('invito', { p: maz, tutti: false, q: this.invito });
+    }
     this.fase = 'prima';
 
-    const ordine = () => this.dopo(this.mazziere, g => g.dentro), vivo = () => this.inGioco.length > 1;
+    const ordine = () => this.dopo(this.mazziere, g => g.dentro), vivo = () => !t.parol && this.inGioco.length > 1;
     const vista = g => punteggio([...g.viste], g.viste.size, this.low, t.jolly, false);
     t.dai = async (k, su = false) => {
       if (!vivo()) return;
@@ -1295,24 +1247,6 @@ const Teresina = (M => {
       }
       t.ultime = nuove;
       await this.evento('dai', { nuove, su });
-    };
-    t.mostra = async () => {
-      if (!vivo()) return;
-      for (const p of ordine()) {
-        const coperte = p.mano.map((c, i) => (p.viste.has(c) ? -1 : i)).filter(i => i >= 0);
-        let i = await this.chiedi(p, 'mostra', { coperte });
-        if (!coperte.includes(i)) i = coperte[0];
-        p.viste.add(p.mano[i]);
-        await this.evento('mostra', { p, c: p.mano[i] });
-      }
-    };
-    /* aCaso: la carta la sceglie la sorte, anche se il giocatore conosce le sue. */
-    t.gira = async (p, aCaso) => {
-      const coperte = p.mano.map((c, i) => (p.viste.has(c) ? -1 : i)).filter(i => i >= 0);
-      let i = aCaso ? coperte[Math.floor(Math.random() * coperte.length)] : await this.chiedi(p, 'gira', { n: p.viste.size, coperte });
-      if (!coperte.includes(i)) i = coperte[0];
-      const c = p.mano[i]; p.viste.add(c);
-      await this.evento('gira', { p, c });
     };
     /* eBay: una sola carta a testa, al costo di un cip che va nel piatto. */
     t.cambiaUna = async () => {
@@ -1337,37 +1271,20 @@ const Teresina = (M => {
       else if (come === 'vista') da = ordine().reduce((a, b) => (vista(b) > vista(a) ? b : a));
       else if (come === 'apertore' && this.apertore) da = this.apertore.dentro ? this.apertore : this.dopo(this.apertore.i, g => g.dentro)[0];
       else da = ordine()[0];
-      await this.giro([da, ...this.dopo(da.i, g => g.dentro && g !== da)], 'giro');
+      const mossa = await this.giro([da, ...this.dopo(da.i, g => g.dentro && g !== da)], 'giro');
+      /* Tutti paròl: il colpo finisce qui. Con qualcuno già al resto si continua fino al confronto. */
+      if (!mossa && this.inGioco.length > 1 && this.inGioco.every(g => g.fiches > 0)) t.parol = true;
     };
-    /* Siluro: J scoperto, una carta in più; 10 scoperto, si paga il piatto o si esce. */
-    t.effetti = async () => {
-      for (const p of ordine()) for (const c of t.ultime.get(p) || []) {
-        if (c.r === 11 && this.tallone.length) {
-          const x = this.tallone.pop(); p.mano.push(x);
-          await this.evento('extra', { p, c: x });
-        }
-        if (c.r === 10 && vivo() && p.dentro && p.fiches) {
-          const costo = Math.min(this.piatto, p.fiches);
-          const si = await this.chiedi(p, 'dieci', { costo, piatto: this.piatto });
-          if (si) { p.fiches -= costo; this.fondo += costo; } else p.dentro = false;
-          await this.evento('dieci', { p, si, costo });
-        }
-      }
-    };
-    t.finalisti = async () => {
-      if (!vivo()) return;
-      const chi = ordine(), vince = vinceAlberi(v, chi.map(g => g.mano), t.comuni.map(x => (x.su ? x.c : undefined)), this.low);
-      const nomi = ['primo', 'secondo', 'terzo'], f = new Set(vince.flat().map(i => chi[i]));
-      vince.forEach((w, i) => t.note.push({ albero: nomi[i], chi: w.map(j => chi[j]) }));
-      for (const g of chi) if (!f.has(g)) { g.dentro = false; g.perso = true; }
-      t.finale = f.size > 1;
-      await this.evento('finalisti', { vince: t.note, f: [...f] });
-      if (f.size < 2) return;
-      await t.vele(v.finale.slice(0, 1)); await t.punta('apertore');
-      await t.vele(v.finale.slice(1)); await t.punta('apertore');
-    };
-
     await v.gioca(t);
+    if (t.parol) {
+      /* Il piatto resta in palio: si rigioca una teresina con lo stesso mazziere, che sceglie quale. Il pot non cambia padrone. */
+      this.fondo = this.piatto;
+      for (const g of this.g) { g.pagatoT += g.versato; g.versato = 0; }
+      this.replica = true; this.fase = 'fine';
+      await this.evento('parol', { apertura: null, teresina: true });
+      this.modo = 'poker';
+      return true;
+    }
     await this.assegnaTeresina();
     return true;
   };
@@ -1378,9 +1295,8 @@ const Teresina = (M => {
     for (const g of contro) {
       let r = { s: 0, carte: g.mano };
       if (mostra) {
-        if (v.gara) { const c = [...g.viste]; r = { s: c.length ? punteggio(c, c.length, this.low, 0, c.length === 5) : 0, carte: c }; }
-        else if (v.linee) { g.punti = v.linee.map(l => migliore(v, g.mano, com, this.low, t.jolly, l, true)); r = g.punti.reduce((a, b) => (b.s > a.s ? b : a)); }
-        else r = migliore(v, g.mano, com, this.low, t.jolly, v.alberi ? (g.dentro && t.finale ? v.finale : v.alberi[0]) : null, true);
+        if (v.linee) { g.punti = v.linee.map(l => migliore(v, g.mano, com, this.low, t.jolly, l, true)); r = g.punti.reduce((a, b) => (b.s > a.s ? b : a)); }
+        else r = migliore(v, g.mano, com, this.low, t.jolly, null, true);
       }
       g.punto = r; g.rango = vale(v, r.s) + (g.dentro ? 1e10 : 0);
     }
@@ -1423,7 +1339,7 @@ const Teresina = (M => {
       });
     }
     this.fondo = this.riserva; this.riserva = 0;
-    for (const g of this.g) g.versato = 0;
+    for (const g of this.g) { g.versato = 0; g.pagatoT = 0; }
     this.fase = 'fine'; this.pot = this.teresine === 2 ? null : primo.i;
     const usciti = this.fondo ? [] : this.g.filter(g => g.vivo && !g.fiches);
     if (!this.prestiti) for (const g of usciti) g.vivo = false;
@@ -1435,64 +1351,6 @@ const Teresina = (M => {
   return { VARIANTI, punteggio, descrivi, leggi, migliore, classifica, quote, stima, decidi, disponibili };
 })(typeof Motore !== 'undefined' ? Motore : require('./motore.js'));
 if (typeof module !== 'undefined') module.exports = Teresina;
-
-</script>
-<script>
-/* Probabilità di vincita, come nelle partite in tv ma senza barare: si basa solo su ciò che vede
-   chi gioca (le sue carte già scoperte, quelle in vista, le carte comuni girate, quante ne hanno
-   cambiate gli altri). Tutto il resto è estratto a caso, tante volte. */
-const Probabilita = ((M, T) => {
-  /* note: le carte che io conosce della propria mano. Restituisce una funzione che simula un colpo
-     e somma a conta la quota di piatto di ciascuno. */
-  function prepara(P, io, note, rnd = Math.random) {
-    const chi = P.inGioco, ter = P.modo === 'teresina', { low } = P;
-    const viste = [...note, ...(io.scarti || []), ...(ter ? [...P.g.flatMap(g => [...g.viste]).filter(c => !io.mano.includes(c) || note.includes(c)), ...P.t.comuni.filter(x => x.su).map(x => x.c)] : [])];
-    const fuori = new Set(viste.map(c => c.r * 4 + c.s)), m = M.mazzo(low).filter(c => !fuori.has(c.r * 4 + c.s));
-    const conta = chi.map(() => 0);
-    let pos = 0;
-    const pesca = () => { const j = pos + Math.floor(rnd() * (m.length - pos)); [m[pos], m[j]] = [m[j], m[pos]]; return m[pos++]; };
-    const completa = (a, n) => { a = [...a]; while (a.length < n && pos < m.length) a.push(pesca()); return a; };
-    /* Cambio: finito il mazzo si pesca tra gli scarti di chi ha già cambiato, come al tavolo. */
-    let scartate = [];
-    const cambia = mano => {
-      const s = M.scarto(mano, low); if (!s.length) return mano;
-      const r = mano.filter((_, i) => !s.includes(i));
-      while (r.length < 5) {
-        if (pos < m.length) r.push(pesca());
-        else if (scartate.length) r.push(scartate.splice(Math.floor(rnd() * scartate.length), 1)[0]);
-        else return mano;
-      }
-      for (const i of s) scartate.push(mano[i]);
-      return r;
-    };
-    function teresina() {
-      const { v, jolly, comuni } = P.t; pos = 0;
-      const com = comuni.map(x => (x.su ? x.c : pesca()));
-      const mani = chi.map(g => completa(g === io ? note : [...g.viste], Math.max(v.carte, g.mano.length)));
-      T.quote(v, mani, com, low, jolly).forEach((q, i) => { conta[i] += q; });
-    }
-    function poker() {
-      pos = 0; scartate = [];
-      const mani = chi.map(g => {
-        if (g === io) { return completa(note, 5); }
-        const k = g.cambiate, inizio = pos; let mano;
-        for (let q = k === 0 ? 150 : 25; q > 0; q--) {
-          pos = inizio; mano = completa([], 5);
-          if (g === P.apertore && !g.alBuio && !M.puoAprire(mano, P.soglia, low)) continue;
-          if (k !== null && Math.min(M.scarto(mano, low).length, 4) !== Math.min(k, 4)) continue;
-          break;
-        }
-        return mano;
-      });
-      const val = mani.map((mano, i) => M.valuta(chi[i] === io && io.cambiate !== null ? mano : cambia(mano), low));
-      const vince = M.vincitori(val, P.realiPari);
-      for (const i of vince) conta[i] += 1 / vince.length;
-    }
-    return { chi, conta, prova: ter ? teresina : poker };
-  }
-  return { prepara };
-})(typeof Motore !== 'undefined' ? Motore : require('./motore.js'), typeof Teresina !== 'undefined' ? Teresina : require('./teresina.js'));
-if (typeof module !== 'undefined') module.exports = Probabilita;
 
 </script>
 <script>
@@ -1769,6 +1627,7 @@ const Rete = ((M, T) => {
       const c = d.mostra && (d.palese || d.chi.includes(P.g[k])); /* tra soli computer, chi ha passato non riceve né carte né punti */
       if (c) for (const g of d.chi) if (!t?.v?.gara) dai(g.mano);
     }
+    if (tipo === 'vince' && d.scopre) dai(d.scopre.mano); /* onori senza confronto: chi vince mostra le carte */
     if (d?.apertura && (tipo === 'vince' || tipo === 'parol')) dai(d.apertura.carte); /* l'apertura si mostra a tutti, per regola */
     return v;
   }
@@ -1797,13 +1656,13 @@ const Rete = ((M, T) => {
     return Object.fromEntries(Object.entries(x.o || {}).map(([k, y]) => [pulisci(k), giu(y)]));
   }
 
-  const TAVOLO = ['modo', 'fase', 'low', 'colpo', 'soglia', 'cip', 'mazziere', 'pot', 'fondo', 'teresine', 'finale'];
+  const TAVOLO = ['modo', 'fase', 'low', 'colpo', 'soglia', 'cip', 'mazziere', 'pot', 'fondo', 'teresine', 'finale', 'replica', 'riserva'];
   const POSTO = ['nome', 'faccia', 'vivo', 'dentro', 'versato', 'pagato', 'cambiate', 'perso'];
   const prendi = (o, l) => Object.fromEntries(l.map(k => [k, o[k] ?? null]));
   /* Il tavolo come lo vede il giocatore k, più i dati dell'evento in corso. */
   function foto(P, k, tipo, d) {
     const v = visibili(P, k, tipo, d), giu = x => scrivi(x, P, v), t = P.modo === 'teresina' && P.t;
-    const punti = g => (tipo !== 'vince' ? {} : d.mostra && d.chi.includes(g) && (d.palese || d.chi.includes(P.g[k])) ? prendi(g, ['valore', 'rango', 'punto', 'punti']) : {});
+    const punti = g => (tipo !== 'vince' ? {} : d.scopre === g ? prendi(g, ['valore']) : d.mostra && d.chi.includes(g) && (d.palese || d.chi.includes(P.g[k])) ? prendi(g, ['valore', 'rango', 'punto', 'punti']) : {});
     return {
       s: {
         io: k, ...prendi(P, TAVOLO), apertore: P.apertore ? P.apertore.i : null,
@@ -1861,7 +1720,7 @@ const Rete = ((M, T) => {
     if (tipo === 'mostra') return x.coperte.includes(dove(r)) ? dove(r) : undefined;
     if (tipo === 'una') return dove(r);
     if (tipo === 'cambio') { if (!Array.isArray(r) || r.length > 5) return undefined; const l = r.map(dove); return l.includes(-1) || new Set(l).size !== l.length ? undefined : l; }
-    if (!r || !['passo', 'punta', 'vedo', 'parol', 'busso', 'sto'].includes(r.a)) return undefined;
+    if (!r || !['passo', 'punta', 'vedo', 'parol', 'sto'].includes(r.a)) return undefined;
     if (r.a === 'punta') return Number.isInteger(r.q) && r.q >= 0 ? { a: 'punta', q: r.q } : undefined;
     return { a: r.a };
   }
@@ -1885,7 +1744,7 @@ const Rete = ((M, T) => {
     return { netti: netti.map(x => x || 0), passaggi: prova(netti, 0) };
   }
   const caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
-  return { VERSIONE: 8, cod, nome, messaggio, stesso, pulisci, visibili, foto, applica, rileggi, domanda, leggiDomanda, rispondo, controlla, saldi, caso };
+  return { VERSIONE: 10, cod, nome, messaggio, stesso, pulisci, visibili, foto, applica, rileggi, domanda, leggiDomanda, rispondo, controlla, saldi, caso };
 })(typeof Motore !== 'undefined' ? Motore : require('./motore.js'), typeof Teresina !== 'undefined' ? Teresina : require('./teresina.js'));
 if (typeof module !== 'undefined') module.exports = Rete;
 
@@ -1951,16 +1810,16 @@ const Trasloco = ((M, T) => {
     const d = JSON.parse(t), p = d.partita, o = d.opz || {}, s = d.stat || {};
     if (d.gioco !== SIGLA || d.versione !== 1 || !p || !Array.isArray(p.g) || p.g.length < 2 || p.g.length > 6) no('forma');
     for (const x of p.g) if (x.nome === 'Giampiero') x.nome = 'Gianpiero'; /* salvataggi di prima della correzione */
-    const g = p.g.map((x, i) => ({ nome: nomi.includes(x.nome) ? x.nome : no('nome'), fiches: int(x.fiches, 0, 1e7), vivo: !!x.vivo, pagato: int(x.pagato || 0, 0, 1e7), quota: int(x.quota || 0, 0, 1e7), umano: x.nome === nomi[0] }));
+    const g = p.g.map((x, i) => ({ nome: nomi.includes(x.nome) ? x.nome : no('nome'), fiches: int(x.fiches, 0, 1e7), vivo: !!x.vivo, pagato: int(x.pagato || 0, 0, 1e7), pagatoT: int(x.pagatoT || 0, 0, 1e7), quota: int(x.quota || 0, 0, 1e7), umano: x.nome === nomi[0] }));
     if (new Set(g.map(x => x.nome)).size !== g.length || !g.some(x => x.umano && x.vivo) || g.filter(x => x.vivo && x.fiches).length < 2) no('giocatori');
     const partita = {
-      g, mazziere: int(p.mazziere, 0, g.length - 1), colpo: int(p.colpo, 0, 1e6), soglia: int(p.soglia, 11, 14), fondo: int(p.fondo, 0, 1e7), senzaInvito: !!p.senzaInvito,
+      g, mazziere: int(p.mazziere, 0, g.length - 1), colpo: int(p.colpo, 0, 1e6), soglia: int(p.soglia, 11, 14), fondo: int(p.fondo, 0, 1e7), senzaInvito: !!p.senzaInvito, riserva: int(p.riserva || 0, 0, 1e7), replica: !!p.replica,
       teresine: int(+p.teresine, 0, 2), pot: p.pot == null ? null : int(p.pot, 0, g.length - 1),
       finale: p.finale ? { passo: int(p.finale.passo, 0, M.PERDENTE + 1), perd: p.finale.perd ? { i: int(p.finale.perd.i, 0, g.length - 1), q: int(p.finale.perd.q, 10, 1e7), deve: !!p.finale.perd.deve } : null, detto: !!p.finale.detto, turno: p.finale.turno == null ? null : int(p.finale.turno, 0, g.length - 1), volte: int(p.finale.volte || 0, 0, 3), da: int(p.finale.da ?? p.mazziere, 0, g.length - 1), inviti: M.FINALE.map((_, i) => 10 * int(p.finale.inviti[i] / 10, 1, 100)), fatti: Array.isArray(p.finale.fatti) ? [...new Set(p.finale.fatti.map(i => int(i, 0, g.length - 1)))] : [] } : null
     };
     const opz = {
       giocatori: uno(o.giocatori, [2, 3, 4, 5, 6], g.length), fiches: uno(o.fiches, [500, 1000, 2000], 1000), teresina: uno(+o.teresina, [0, 1, 2], 1), reali: uno(+o.reali, [0, 1], 0),
-      senza: T.VARIANTI.map(v => v.id).filter(id => Array.isArray(o.senza) && o.senza.includes(id)), probabilita: !!o.probabilita, ritmo: uno(o.ritmo, [1.5, 1, .45], 1), spizzata: uno(o.spizzata, [0, 1, 2], 2)
+      senza: T.VARIANTI.map(v => v.id).filter(id => Array.isArray(o.senza) && o.senza.includes(id))
     };
     const num = x => (Number.isInteger(x) && x >= 0 ? x : 0), m = s.mano;
     const stat = { colpi: num(s.colpi), vinti: num(s.vinti), massimo: num(s.massimo), mano: null };
@@ -2018,6 +1877,125 @@ const Voci = (() => {
   return { pronta, parla, zitto, sveglia, quando: f => cambia.push(f), caricate: () => !!s && lista.length > 0 };
 })();
 
+/* Chat audio tra le persone al tavolo. Le voci viaggiano direttamente da un dispositivo all'altro (WebRTC);
+   per trovarsi, i dispositivi si scambiano i segnali attraverso chi tiene il tavolo.
+   Chi entra per ultimo chiama gli altri, così due non si chiamano mai a vicenda. */
+const Chiamata = ({ manda, cambia, config }) => {
+  const MEM = 'poker-voce', pari = new Map();
+  let scelte = {}; try { scelte = JSON.parse(localStorage.getItem(MEM)) || {}; } catch { /* niente */ }
+  const ricorda = () => { try { localStorage.setItem(MEM, JSON.stringify(scelte)); } catch { /* niente */ } };
+  let dentro = false, mio = null, gente = [], traccia = null, muto = false, problema = '', numero = 0, presa = 0;
+  const media = navigator.mediaDevices, puo = !!(media?.getUserMedia && window.RTCPeerConnection);
+  const casseOk = 'setSinkId' in HTMLMediaElement.prototype;
+
+  /* ---- Microfono ---- */
+  const PERCHE = { NotAllowedError: 'Il microfono non è permesso. Consentilo nelle impostazioni del browser per questa pagina, poi riaccendilo.', NotFoundError: 'Non trovo un microfono.', NotReadableError: 'Il microfono è occupato da un\'altra app.' };
+  async function chiedi(id) {
+    const audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true, ...(id ? { deviceId: { exact: id } } : {}) };
+    try { return (await media.getUserMedia({ audio })).getAudioTracks()[0]; }
+    catch (e) { if (id && ['OverconstrainedError', 'NotFoundError'].includes(e.name)) return chiedi(''); throw e; } /* il microfono scelto non c'è più */
+  }
+  const collegaTraccia = () => Promise.all([...pari.values()].map(x => x.invia?.replaceTrack(traccia).catch(() => {})));
+  /* A microfono spento il dispositivo smette davvero di ascoltare. */
+  function lascia() { presa++; if (traccia) { traccia.onended = null; traccia.stop(); traccia = null; } }
+  async function accendi() {
+    const n = ++presa; problema = '';
+    try {
+      const t = await chiedi(scelte.mic); if (n !== presa || !dentro) { t.stop(); return; }
+      if (traccia) { traccia.onended = null; traccia.stop(); }
+      traccia = t; muto = false; t.onended = () => { if (traccia === t) { traccia = null; accendi(); } };
+    } catch (e) { if (n !== presa) return; lascia(); muto = true; problema = PERCHE[e.name] || 'Il microfono non parte.'; }
+    await collegaTraccia(); manda({ t: 'muto', m: muto }); cambia();
+  }
+  async function spegni() { lascia(); muto = true; problema = ''; await collegaTraccia(); manda({ t: 'muto', m: true }); cambia(); }
+
+  /* ---- Casse ---- */
+  const versoCasse = async a => { if (casseOk && (scelte.casse || a.sinkId)) try { await a.setSinkId(scelte.casse || ''); } catch { if (scelte.casse) try { await a.setSinkId(''); } catch { /* resta com'è */ } } };
+  const suona = a => { a.play().catch(() => { /* il browser vuole un tocco: si riprova al prossimo */ }); };
+  const tocco = () => { for (const x of pari.values()) if (x.audio.paused && x.audio.srcObject) suona(x.audio); };
+  async function prova() {
+    const c = new AudioContext(), d = c.createMediaStreamDestination(), a = new Audio(); c.resume();
+    [523, 659, 784].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + .15 + i * .18; o.frequency.value = f; g.gain.setValueAtTime(.0001, c.currentTime); g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.0001, t + .3); o.connect(g).connect(d); o.start(t); o.stop(t + .32); });
+    a.srcObject = d.stream; await versoCasse(a); suona(a); setTimeout(() => { a.srcObject = null; c.close(); }, 1500);
+  }
+
+  /* ---- Collegamenti ---- */
+  function togli(v) { const x = pari.get(v); if (!x) return; pari.delete(v); clearTimeout(x.tempo); x.pc.onicecandidate = x.pc.onconnectionstatechange = x.pc.ontrack = null; x.pc.close(); x.audio.srcObject = null; }
+  function crea(v, n, chiamo, prove = 0) {
+    togli(v);
+    const pc = new RTCPeerConnection(config()), audio = new Audio(), x = { pc, n, chiamo, audio, invia: null, coda: [], prove, tempo: 0, udito: 0 };
+    audio.autoplay = true; audio.playsInline = true; pari.set(v, x); versoCasse(audio);
+    pc.onicecandidate = e => { if (e.candidate) manda({ t: 's', a: v, d: { n, ice: JSON.stringify(e.candidate) } }); };
+    pc.ontrack = e => { audio.srcObject = new MediaStream([e.track]); suona(audio); };
+    /* Se la linea cade, chi aveva chiamato richiama, con pause sempre più lunghe. */
+    const richiama = ms => { clearTimeout(x.tempo); if (chiamo) x.tempo = setTimeout(() => { if (pari.get(v) === x) chiama(v, x.prove + 1); }, ms); };
+    pc.onconnectionstatechange = () => {
+      const s = pc.connectionState; clearTimeout(x.tempo);
+      if (s === 'connected') x.prove = 0; else if (s === 'failed') richiama(1000 + Math.min(x.prove, 6) * 3000); else if (s === 'disconnected') richiama(7000); else richiama(20000);
+      cambia();
+    };
+    richiama(20000);
+    return x;
+  }
+  async function chiama(v, prove = 0) {
+    const x = crea(v, `${mio}-${++numero}`, true, prove), { pc } = x;
+    try {
+      x.invia = pc.addTransceiver('audio', { direction: 'sendrecv' }).sender; if (traccia) await x.invia.replaceTrack(traccia);
+      await pc.setLocalDescription(await pc.createOffer()); if (pari.get(v) === x) manda({ t: 's', a: v, d: { n: x.n, offerta: pc.localDescription.sdp } });
+    } catch (e) { console.warn('voce', e.name); }
+  }
+  async function segnale(v, d) {
+    if (!dentro || !gente.some(g => g.v === v) || !d || typeof d !== 'object') return;
+    try {
+      let x = pari.get(v);
+      if (typeof d.offerta === 'string') {
+        x = crea(v, String(d.n), false); const { pc } = x;
+        await pc.setRemoteDescription({ type: 'offer', sdp: d.offerta }); const tr = pc.getTransceivers()[0]; tr.direction = 'sendrecv'; x.invia = tr.sender; if (traccia) await x.invia.replaceTrack(traccia);
+        await pc.setLocalDescription(await pc.createAnswer()); if (pari.get(v) === x) manda({ t: 's', a: v, d: { n: x.n, risposta: pc.localDescription.sdp } });
+      } else if (!x || x.n !== d.n) return; /* di una chiamata già finita */
+      else if (typeof d.risposta === 'string') await x.pc.setRemoteDescription({ type: 'answer', sdp: d.risposta });
+      else if (typeof d.ice === 'string') { if (!x.pc.remoteDescription) return void x.coda.push(d.ice); return void await x.pc.addIceCandidate(JSON.parse(d.ice)); }
+      for (const c of x.coda.splice(0)) await x.pc.addIceCandidate(JSON.parse(c));
+    } catch (e) { console.warn('voce', e.name); }
+  }
+  /* Chi c'è nella chat audio, come lo racconta chi tiene il tavolo. */
+  function chi(l, tu) {
+    gente = l; mio = tu;
+    if (dentro) { for (const v of [...pari.keys()]) if (!gente.some(g => g.v === v)) togli(v); for (const g of gente) if (g.v < mio && !pari.has(g.v) && gente.some(x => x.v === mio)) chiama(g.v); }
+    cambia();
+  }
+
+  /* Chi sta parlando adesso. */
+  let accesi = '';
+  const orecchio = setInterval(() => {
+    if (!dentro) return; const ora = Date.now();
+    for (const [v, x] of pari) { const r = x.pc.getReceivers()[0]; if ((r?.getSynchronizationSources?.()[0]?.audioLevel || 0) > .02 && !gente.find(g => g.v === v)?.muto) x.udito = ora; }
+    const s = [...pari].filter(([, x]) => ora - x.udito < 500).map(([v]) => v).join(); if (s !== accesi) { accesi = s; cambia(true); }
+  }, 150);
+
+  async function entra() {
+    if (dentro || !puo) return; dentro = true; muto = true; problema = ''; addEventListener('pointerdown', tocco);
+    /* Prima il permesso del microfono, poi ci si annuncia: così la voce parte già collegata. */
+    const n = ++presa; try { const t = await chiedi(scelte.mic); if (!dentro || n !== presa) { t.stop(); return; } traccia = t; muto = false; t.onended = () => { if (traccia === t) { traccia = null; accendi(); } }; } catch (e) { if (n !== presa) return; problema = `${PERCHE[e.name] || 'Il microfono non parte.'} Intanto puoi ascoltare.`; }
+    if (dentro) manda({ t: 'entra', muto }); cambia();
+  }
+  function esci(zitto) { if (!dentro) return; dentro = false; lascia(); removeEventListener('pointerdown', tocco); for (const v of [...pari.keys()]) togli(v); if (!zitto) manda({ t: 'esce' }); cambia(); }
+  /* Dopo un'interruzione del tavolo ci si annuncia di nuovo; il posto nella chat è un altro. */
+  function rientra() { for (const v of [...pari.keys()]) togli(v); if (dentro) manda({ t: 'entra', muto }); }
+  async function dispositivi() {
+    let l = []; try { l = await media.enumerateDevices(); } catch { /* niente */ }
+    const di = k => l.filter(d => d.kind === k && d.deviceId).map((d, i) => ({ id: d.deviceId, nome: d.label || `${k === 'audioinput' ? 'Microfono' : 'Uscita'} ${i + 1}` }));
+    return { mic: di('audioinput'), casse: casseOk ? di('audiooutput') : [] };
+  }
+  media?.addEventListener?.('devicechange', () => cambia());
+  return {
+    puo, casseOk, entra, esci, rientra, chi, segnale, dispositivi, prova, accendi, spegni,
+    async scegli(che, id) { scelte[che] = id; ricorda(); if (che === 'mic') { if (dentro && !muto) await accendi(); } else await Promise.all([...pari.values()].map(x => versoCasse(x.audio))); cambia(); },
+    get dentro() { return dentro; }, get muto() { return muto; }, get problema() { return problema; }, get scelte() { return scelte; }, get traccia() { return traccia; }, get gente() { return gente; }, get mio() { return mio; },
+    linea: v => pari.get(v)?.pc.connectionState || 'new', parla: v => Date.now() - (pari.get(v)?.udito || 0) < 500, pari
+  };
+};
+
 /* Il tavolo: collega il motore alla pagina. */
 {
   const $ = id => document.getElementById(id);
@@ -2035,21 +2013,21 @@ const Voci = (() => {
   const CONTO = 1000, eu = n => `${(n / 20).toFixed(2).replace('.', ',')}\u00a0€`;
   /* Come si dice a voce: "1 euro e 50", "50 centesimi". */
   const aVoce = t => t.replace(/(\d+),(\d\d)\s€/g, (_, e, c) => (+e ? `${e === '1' ? 'un' : e} euro${+c ? ` e ${+c}` : ''}` : `${+c} centesimi`));
-  let opz = { giocatori: 6, teresina: 1, reali: 0, senza: [], probabilita: true, ritmo: 1, spizzata: 2, chiamate: 1, suoni: true };
+  let opz = { giocatori: 6, teresina: 1, reali: 0, senza: [], chiamate: 1, suoni: true };
   let P, io, gettone = 0, coperte = new Set(), scelte = new Set(), sceglie = false, unaSola = false, mostrabili = null, girabile = null, veleNuove = [], turno = null, stat, salvata = null;
   const fumetti = {}, note = {};
   /* Tavolo in rete (tavolo.js): rete è attiva mentre si gioca, sala da quando si apre il tavolo. */
-  let rete = null, sala = null, avvioRete = null, serate = null;
+  let chat = null, rete = null, sala = null, avvioRete = null, serate = null;
 
   const ricorda = () => { try { localStorage.setItem(CHIAVE, JSON.stringify({ versione: 2, ...leggi(), opz, stat })); } catch { /* niente */ } };
   let ultima = null, caricata = null; /* stato all'inizio dell'ultimo colpo; partita appena caricata */
   const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)); } catch { return null; } };
-  const stato = () => ({ mazziere: P.mazziere, colpo: P.colpo, soglia: P.soglia, fondo: P.fondo, senzaInvito: P.senzaInvito, teresine: P.teresine, pot: P.pot, finale: P.finale });
+  const stato = () => ({ mazziere: P.mazziere, colpo: P.colpo, soglia: P.soglia, fondo: P.fondo, senzaInvito: P.senzaInvito, riserva: P.riserva, replica: P.replica, teresine: P.teresine, pot: P.pot, finale: P.finale });
   function salva(finita) {
     if (rete) return rete.salva?.(finita); /* a parte: resta salvata anche l'ultima partita contro il computer */
     const d = { versione: 2, opz, stat };
     if (P && !finita) d.partita = {
-      g: P.g.map(({ nome, fiches, vivo, pagato, quota, umano }) => ({ nome, fiches, vivo, pagato, quota: quota || 0, umano })), ...stato()
+      g: P.g.map(({ nome, fiches, vivo, pagato, pagatoT, quota, umano }) => ({ nome, fiches, vivo, pagato, pagatoT, quota: quota || 0, umano })), ...stato()
     };
     ultima = d.partita || null;
     try { localStorage.setItem(CHIAVE, JSON.stringify(d)); } catch { /* senza memoria si gioca lo stesso */ }
@@ -2085,18 +2063,18 @@ const Voci = (() => {
   const S = { 11: 'J', 12: 'Q', 13: 'K', 14: 'assi' };
   function posti() {
     $('posti').innerHTML = P.g.filter(g => !g.umano).map(g => `<div class="posto" id="p${g.i}"><div class="chi">${viso(g.faccia || g.nome)}
-      <div class="targa"><b>${g.nome}</b><span class="f"></span><em class="prob" hidden></em></div></div><div class="gioca"><div class="dorsi"></div><div class="nota"></div><div class="punt"></div></div></div>`).join('');
+      <div class="targa"><b>${g.nome}</b><span class="f"></span></div></div><div class="gioca"><div class="dorsi"></div><div class="nota"></div><div class="punt"></div></div></div>`).join('');
     /* Posti in senso orario, a partire da chi siede dopo di te: sinistra, in alto, destra. */
     const n = P.g.length - 1, giro = { 1: ['alto'], 2: ['sx', 'dx'], 3: ['sx', 'alto', 'dx'], 4: ['sx giu', 'sx su', 'dx su', 'dx giu'], 5: ['sx giu', 'sx su', 'alto', 'dx su', 'dx giu'] }[n];
     P.g.filter(g => !g.umano).sort((a, b) => (a.i - io.i + P.g.length) % P.g.length - (b.i - io.i + P.g.length) % P.g.length).forEach((g, k) => { g.dove = giro[k]; });
     $('app').classList.toggle('senzalto', !giro.includes('alto'));
   }
   function disegna() {
-    $('app').classList.toggle('inrete', !!rete);
+    $('app').classList.toggle('inrete', !!rete); $('tu').classList.toggle('invoce', !!rete && !!chat?.c.dentro);
     for (const g of P.g) {
       if (g.umano) continue;
       const e = $('p' + g.i), q = c => e.querySelector(c);
-      e.className = 'posto ' + g.dove + (g.dentro ? '' : ' fuori') + (turno === g ? ' turno' : '') + (parlante === g ? ' parla' : '');
+      e.className = 'posto ' + g.dove + (g.dentro ? '' : ' fuori') + (turno === g ? ' turno' : '') + (parlante === g ? ' parla' : '') + (rete && chat ? chat.segno(g) : '');
       q('.f').textContent = !g.vivo ? 'a secco' : rete ? '' : eu(g.fiches);
       q('.dorsi').classList.toggle('viste', T() && !!P.t.v?.vista);
       q('.dorsi').innerHTML = !g.dentro ? '' : T() && P.t.v?.vista ? g.mano.map(c => (g.viste.has(c) ? mini(c) : '<i></i>')).join('') : '<i></i>'.repeat(g.mano.length);
@@ -2109,7 +2087,6 @@ const Voci = (() => {
       scriviBattuta(g);
     }
     const n = P.vivi.length;
-    mostraProb();
     const v = T() && P.t.v;
     $('tavolo').classList.toggle('teresina', T());
     $('app').classList.toggle('convele', !!(v && P.t.comuni.length));
@@ -2117,8 +2094,8 @@ const Voci = (() => {
     $('stato').textContent = T() ? (v ? `Teresina: ${v.nome.toLowerCase()} · Mazzo dal ${P.low}${P.t.jolly ? ` · Jolly: ${Motore.nome(P.t.jolly)}` : ''}` : 'Teresina') : `${P.finale && !P.chiusa ? passoFinale() : `Colpo ${P.colpo}`} · Apertura ${P.soglia === 14 ? 'agli assi' : (P.soglia === 12 ? 'alle ' : 'ai ') + S[P.soglia]} · Mazzo dal ${11 - n}`;
     $('piatto').innerHTML = `<small>${v && P.t.comuni.length ? v.nome + ', piatto' : 'Piatto'}</small>${eu(P.piatto)}`;
     $('pila').innerHTML = T() ? '' : pila(P.piatto);
-    $('tu').innerHTML = `${viso(io.faccia || io.nome)}<div class="targa"><b>${io.nome}</b><span>${eu(io.fiches)}</span></div>${P.mazziere === io.i ? '<div class="mazz" title="Mazziere">M</div>' : ''}${P.pot === io.i ? POT : ''}<span class="prob" hidden></span>${io.versato ? `<span class="fiche">${eu(io.versato)}</span>` : ''}`;
-    scriviProb(); scriviBattuta(io);
+    $('tu').innerHTML = `${viso(io.faccia || io.nome)}<div class="targa"><b>${io.nome}</b><span>${eu(io.fiches)}</span></div>${P.mazziere === io.i ? '<div class="mazz" title="Mazziere">M</div>' : ''}${P.pot === io.i ? POT : ''}${io.versato ? `<span class="fiche">${eu(io.versato)}</span>` : ''}`;
+    scriviBattuta(io);
     $('punto').textContent = T() ? puntoTeresina() : io.mano.length !== 5 ? '' : !io.dentro ? 'Hai passato' : coperte.size ? 'Tocca una carta per spizzarla' : zitto() ? '' : Motore.descrivi(Motore.valuta(io.mano, P.low));
     $('mano').classList.toggle('spenta', !io.dentro);
   }
@@ -2197,35 +2174,6 @@ const Voci = (() => {
     const visti = gruppi.map((g, i) => (g.some(j => comuni[j].su) ? `${(v.nomiLinee || ['Primo', 'Secondo', 'Terzo'])[i]}: ${minusc(punto(g))}` : '')).filter(Boolean);
     return visti.join(' · ') || punto([]);
   }
-  /* ---- Probabilità di vincita ----
-     Si calcola a piccoli pezzi mentre si gioca, e riparte quando si scopre qualcosa di nuovo. */
-  let prob = { chiave: '', quote: null };
-  function mostraProb() {
-    const t = T() && P.t, carte = t ? !!t.v && P.fase === 'prima' : ['prima', 'cambio', 'dopo'].includes(P.fase);
-    const note = t && t.v?.cieca ? [...io.viste].filter(c => !coperte.has(c)) : io.mano.filter(c => !coperte.has(c));
-    if (rete || !opz.probabilita || !carte || P.inGioco.length < 2 || !P.inGioco.some(g => g.mano.length)) { prob = { chiave: '', quote: null }; return; }
-    const cod = c => c.r * 4 + c.s, chiave = [P.colpo, P.fase === 'prima', P.apertore?.i, note.map(cod), P.g.map(g => [g.dentro, g.cambiate, g.mano.length, g === io ? '' : [...g.viste].map(cod)].join()), t ? t.comuni.map(x => (x.su ? cod(x.c) : '')) : ''].join('|');
-    if (chiave === prob.chiave) return;
-    const mia = prob = { chiave, quote: prob.quote }, s = Probabilita.prepara(P, io, note), inizio = Date.now();
-    let n = 0, scritto = 0;
-    const passo = () => {
-      if (prob !== mia) return;
-      const fino = performance.now() + 10;
-      do { s.prova(); n++; } while (performance.now() < fino);
-      const ora = Date.now(), finito = n >= 4000 || ora - inizio > 2500;
-      if (finito || (n >= 60 && ora - scritto > 220)) { scritto = ora; mia.quote = new Map(s.chi.map((g, i) => [g, s.conta[i] / n])); scriviProb(); }
-      if (!finito) setTimeout(passo, 4);
-    };
-    setTimeout(passo, 0);
-  }
-  function scriviProb() {
-    for (const g of P.g) {
-      const e = g === io ? $('tu').querySelector('.prob') : $('p' + g.i)?.querySelector('.prob'), q = g.dentro && prob.quote?.get(g);
-      if (!e) continue;
-      e.hidden = typeof q !== 'number';
-      if (!e.hidden) { const p = q * 100; e.textContent = (p > 0 && p < 1 ? '<1' : p < 100 && p > 99 ? '>99' : Math.round(p)) + '%'; e.title = 'Probabilità di vincere, da quello che vedi'; }
-    }
-  }
   function pila(q) {
     const col = ['#c8202f', '#f0b84a', '#25406e', '#fbf4e2'], n = Math.min(24, Math.ceil(Math.sqrt(q) / 1.8));
     let s = '';
@@ -2278,20 +2226,31 @@ const Voci = (() => {
     if (!coperte.size) ordina();
     mano(); disegna(); aggiornaScopri();
   }
-  let sopra = null; /* l'ultima carta spizzata: copre la prossima */
+  /* Le carte già viste restano aperte a ventaglio, dalla più vecchia alla più recente: ognuna sta sopra quella vista dopo,
+     come in mano, e ne lascia scoperto l'angolo con il numero. L'ultima vista copre la prossima da spizzare. */
+  let aperte = [];
+  const giaViste = c => { const l = io.mano.filter(x => x !== c && !coperte.has(x) && (!P.t?.v?.cieca || !T() || io.viste.has(x))), dopo = aperte.filter(x => l.includes(x)); return [...l.filter(x => !dopo.includes(x)), ...dopo]; };
+  /* Posto s del ventaglio: 0 copre la carta che si spizza, 1 l'ha appena scoperta, poi via via più strette. */
+  const posto = s => { const n = Math.max(1, io.mano.length - 2), k = Math.max(0, s - 1), v = Math.min(1, s); return { x: 58 * (.3 * v + .7 * v * v) + k * Math.min(16, 64 / n), y: 5 * v * v + k * 1.5, a: 10 * v + k * Math.min(3, 12 / n) }; };
+  const metteCarta = (e, { x, y, a }) => e.setAttribute('transform', `translate(${x} ${y}) rotate(${a} 100 140)`);
+  const BORDO = '<rect x=".5" y=".5" width="99" height="139" rx="8" fill="none" stroke="#2a121866"/>';
 document.documentElement.style.setProperty('--retro', Disegni.RETRO);
-  function chiudiLente() { inLente = null; sopra = null; if ($('lente').open) $('lente').close(); }
+  function chiudiLente() { inLente = null; if ($('lente').open) $('lente').close(); }
   function apriLente(c) {
     inLente = c;
     const k = $('carta-grande'), dorso = Disegni.retro;
     const dim = s => s.replace('<svg ', '<svg width="100" height="140" ');
     const girata = !coperte.has(c), altre = [...coperte].filter(x => x !== c);
     $('altra').hidden = !girata || !altre.length; $('gira').hidden = girata;
-    if (girata) sopra = c;
+    if (girata) aperte = [...aperte.filter(x => x !== c), c];
+    /* Lo spazio è quello del ventaglio intero; con il telefono in verticale le più lontane mostrano solo il numero. */
+    const f = posto(Math.max(1, io.mano.length - 1)), larga = 14 + f.x + 140 * Math.sin(f.a * Math.PI / 180) + (matchMedia('(min-aspect-ratio: 5/4)').matches ? 106 : 30);
+    k.setAttribute('viewBox', `-14 -14 ${larga} 168`); $('lente').style.setProperty('--r', larga / 168);
     $('basta').textContent = girata ? 'Torna al tavolo' : 'Lascia coperta';
     $('dritta').textContent = girata ? Motore.sigla(c.r) + ' di ' + Motore.SEMI[c.s] : (coperte.size > 1 ? `Ancora ${coperte.size} da spizzare. ` : '') + (matchMedia('(pointer: coarse)').matches ? 'Tocca la carta più volte, in fretta' : 'Clicca sulla carta più volte, in fretta');
     $('altra').onclick = () => apriLente(altre[0]);
-    k.innerHTML = girata ? dim(carta(c)) : '';
+    k.innerHTML = girata ? dim(carta(c)) + BORDO + giaViste(c).reverse().map(x => `<g class="vista">${dim(carta(x))}${BORDO}</g>`).join('') : '';
+    if (girata) k.querySelectorAll('.vista').forEach((e, i) => metteCarta(e, posto(i + 1)));
     if (!$('lente').open) $('lente').showModal();
     k.onpointerdown = k.onpointermove = k.onpointerup = k.onpointercancel = null;
     if (girata) { const da = performance.now(); k.onpointerup = () => performance.now() - da > 700 && (altre.length ? apriLente(altre[0]) : chiudiLente()); return; }
@@ -2299,17 +2258,17 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
   }
   /* La carta di sopra è quella appena vista, o un'altra già nota; la prima della mano è coperta da un dorso. */
   function apriScivola(k, c, dorso, dim) {
-    const note = io.mano.filter(x => x !== c && !coperte.has(x) && (!P.t?.v?.cieca || !T() || io.viste.has(x)));
-    const su = sopra && note.includes(sopra) ? sopra : note[note.length - 1], sotto = Math.min(3, coperte.size - 1);
+    const note = giaViste(c).reverse(), su = note[0], sotto = Math.min(3, coperte.size - 1);
     k.insertAdjacentHTML('beforeend', `${Array.from({ length: sotto }, (_, i) => `<g transform="translate(${(sotto - i) * 1.6} ${(sotto - i) * 1.6})">${dorso}<rect x="1" y="1" width="98" height="138" rx="8" fill="none" stroke="#0003"/></g>`).join('')}
-      <g id="faccia">${dim(carta(c))}</g><g id="sopra"><rect id="buio" x="1" y="1" width="98" height="138" rx="8" fill="#000" opacity="0"/>${su ? dim(carta(su)) : dorso}</g>`);
-    const s = k.querySelector('#sopra'), buio = k.querySelector('#buio');
+      <g id="faccia">${dim(carta(c))}</g><g id="sopra"><rect id="buio" x="1" y="1" width="98" height="138" rx="8" fill="#000" opacity="0"/>${su ? dim(carta(su)) + BORDO : dorso}</g>${note.slice(1).map(x => `<g class="vista">${dim(carta(x))}${BORDO}</g>`).join('')}`);
+    const altre = [...k.querySelectorAll('.vista')], s = k.querySelector('#sopra'), buio = k.querySelector('#buio');
     /* u: strada fatta a clic, da 0 a 1; dx, dy: spostamento col dito. */
     let D = null, u = 0, meta = 0, dx = 0, dy = 0, quota = 0, tic = 0, moto = 0, via = false;
     const RAD = Math.PI / 180;
     const metti = () => {
-      const a = 15 * u + dx * .05, x = 58 * (.3 * u + .7 * u * u) + dx, y = 9 * u * u + dy, co = Math.cos(a * RAD), si = Math.sin(a * RAD);
-      s.setAttribute('transform', `translate(${x} ${y}) rotate(${a} 100 140)`);
+      const p = posto(u), a = p.a + dx * .05, x = p.x + dx, y = p.y + dy, co = Math.cos(a * RAD), si = Math.sin(a * RAD);
+      metteCarta(s, { x, y, a });
+      const apre = Math.max(u, Math.min(1, Math.hypot(dx, dy) / 58)); altre.forEach((e, i) => metteCarta(e, posto(i + 1 + apre)));
       /* Quanta parte della carta sotto si vede: punti della carta che cadono fuori da quella sopra. */
       let fuori = 0;
       for (let i = 2.5; i < 100; i += 5) for (let j = 2.5; j < 140; j += 5) {
@@ -2320,7 +2279,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       const lx = x + a * 2, ly = y, l = Math.hypot(lx, ly);
       if (l > .5) { buio.setAttribute('transform', `translate(${-lx / l * 3} ${-ly / l * 3})`); buio.setAttribute('opacity', '.28'); } else buio.setAttribute('opacity', '0');
     };
-    const qui = e => { const r = k.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 128, (e.clientY - r.top) / r.height * 168]; };
+    const qui = e => { const r = k.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * k.viewBox.baseVal.width, (e.clientY - r.top) / r.height * 168]; };
     /* Porta u, dx, dy ai valori dati in ms millisecondi; una nuova mossa ferma la precedente. */
     const vai = (a, ms, poi) => {
       const mio = ++moto, da = [u, dx, dy], t0 = performance.now(), passo = t => {
@@ -2331,7 +2290,8 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       };
       requestAnimationFrame(passo);
     };
-    const togli = () => { via = true; const l = Math.hypot(dx, dy); vai(l > 30 ? [u, dx / l * 190, dy / l * 190] : [u, 190, 20], 200, gira); };
+    /* Scoperta abbastanza: quella di sopra prende il suo posto nel ventaglio. Il dorso della prima carta invece va via. */
+    const togli = () => { via = true; if (su) return vai([1, 0, 0], 200, gira); const l = Math.hypot(dx, dy); vai(l > 30 ? [u, dx / l * 190, dy / l * 190] : [u, 190, 20], 200, gira); };
     const PASSI = 16;
     const clic = () => { meta = Math.min(1, meta + 1 / PASSI); suono('piega'); vai([meta, 0, 0], 110, () => { if (quota > .5) togli(); }); };
     k.onpointerdown = e => { if (via) return; moto++; const [x, y] = qui(e); D = [x - dx, y - dy, x, y, false]; k.setPointerCapture(e.pointerId); };
@@ -2435,7 +2395,8 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       if (coperte.size) bott.push(scopri);
       if (primo) bott.push({ id: 'passo', t: 'Passo', c: 'no', f: () => fine({ a: 'passo' }) });
       else if (chiede) bott.push({ id: 'passo', t: 'Passo', c: 'no', f: () => fine({ a: 'passo' }) }, { id: 'vedo', t: chiede === io.fiches ? `Vedo con il resto, ${eu(chiede)}` : `Vedo ${eu(chiede)}`, c: x.max ? '' : 'ok', f: () => fine({ a: 'vedo' }) });
-      else bott.push({ id: 'parol', t: { dopo: 'Paròl', giro: 'Busso' }[tipo] || 'Sto', c: 'no', f: () => fine({ a: 'parol' }) });
+      else if (tipo === 'giro') bott.push({ id: 'passo', t: 'Passo', c: 'no', f: () => fine({ a: 'passo' }) }, { id: 'parol', t: 'Paròl', f: () => fine({ a: 'parol' }) });
+      else bott.push({ id: 'parol', t: tipo === 'dopo' ? 'Paròl' : 'Sto', c: 'no', f: () => fine({ a: 'parol' }) });
       let extra = '';
       if (x.max) {
         const step = v => Math.max(x.min, Math.min(x.max, Motore.aCip(v)));
@@ -2458,7 +2419,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     while (mio === gettone && !rete && ['inizio', 'salvataggi', 'regole', 'rete'].some(d => $(d)?.open)) await aspetta(120);
     if (mio !== gettone) await new Promise(() => {});
   }
-  const pausa = async ms => { const mio = gettone; await Promise.all([aspetta(ms * opz.ritmo * (io.dentro || P.fase === 'invito' ? 1 : .55)), parlando]); await libero(mio); };
+  const pausa = async ms => { const mio = gettone; await Promise.all([aspetta(ms * (io.dentro || P.fase === 'invito' ? 1 : .55)), parlando]); await libero(mio); };
   /* Una chiamata: detta a voce, oppure scritta nel fumetto. Restituisce true se si sta sentendo. */
   let parlando = Promise.resolve(), parlante = null;
   const illumina = p => { parlante = p; for (const g of P.g) (g.umano ? $('tu') : $('p' + g.i))?.classList.toggle('parla', g === p); };
@@ -2475,7 +2436,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
   const chi = p => (p.umano ? 'Tu' : p.nome), a = p => (p.umano ? 'a te' : (/^A/.test(p.nome) ? 'ad ' : 'a ') + p.nome);
   const muto = () => { for (const k in fumetti) delete fumetti[k]; };
 
-  const copri = c => { if (opz.spizzata) c.forEach(x => coperte.add(x)); else ordina(); };
+  const copri = c => c.forEach(x => coperte.add(x));
 
   async function evento(tipo, d) {
     turno = null; if (rete) finitiPrestiti();
@@ -2483,7 +2444,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       case 'inizio':
         muto(); for (const k in note) delete note[k];
         mostrabili = girabile = null; veleNuove = []; $('mano').classList.remove('scegli'); if ($('variante').open) $('variante').close();
-        chiudiLente(); coperte.clear(); scelte.clear(); sceglie = unaSola = false; $('esito').hidden = true; $('banco').hidden = false; mano(); voce(''); disegna();
+        chiudiLente(); coperte.clear(); aperte = []; scelte.clear(); sceglie = unaSola = false; $('esito').hidden = true; $('banco').hidden = false; mano(); voce(''); disegna();
         if (T()) { suono('vinci'); const m = P.g[P.mazziere]; voce(P.teresine === 2 ? (io === m ? 'Fai tu le carte: scegli la teresina.' : `${m.nome} fa le carte e sceglie la teresina`) : io === m ? 'Hai il pot e fai le carte: teresina!' : `${P.g[P.mazziere].nome} ha il pot e fa le carte: teresina!`); await pausa(1300); }
         break;
       case 'giri': {
@@ -2500,18 +2461,18 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       case 'invito': suono('fiche'); voce(d.tutti ? `${passoFinale()}: tutti versano ${eu(d.q)}` : `${chi(d.p)} ${d.p.umano ? 'dai' : 'dà'} le carte e vers${d.p.umano ? 'i' : 'a'} l'invito`); disegna(); await pausa(900); break;
       case 'rientro': dice(d.p, d.si ? 'Rientro' : 'Resto fuori'); if (d.si) suono('fiche'); disegna(); await pausa(700); break;
       case 'buio': case 'controbuio': case 'over': dice(d.p, BUI[tipo] + '!', `${BUI[tipo]} di ${eu(d.q)}`); suono('fiche'); disegna(); await pausa(1300); break;
-      case 'carte': suono('carta'); if (!io.dentro) io.mano = []; if (opz.spizzata === 2) io.mano.forEach(c => coperte.add(c)); else ordina(); mano(true); disegna(); await pausa(800); await unaAUna(true); muto(); break;
+      case 'carte': suono('carta'); if (!io.dentro) io.mano = []; copri(io.mano); mano(true); disegna(); await pausa(800); await unaAUna(true); muto(); break;
       case 'mossa': {
         const { p, a, q } = d, resto = d.resto ? ', il resto!' : '';
         const t = {
-          passo: 'Passo', busso: 'Busso', sto: 'Sto', parol: 'Paròl', vedo: 'Vedo' + resto,
+          passo: 'Passo', sto: 'Sto', parol: 'Paròl', vedo: 'Vedo' + resto,
           apro: d.pieno ? 'Piatto!' : d.minimo ? 'Cip' : `Apro di ${eu(q)}${resto}`,
           punto: d.pieno ? 'Piatto!' : d.minimo ? 'Cip' : `Punto ${eu(q)}${resto}`,
           rilancio: d.pieno ? 'Rilancio il piatto!' : `Più ${eu(q)}${resto}`
         }[a];
         dice(p, t, a === 'apro' ? `${p.umano ? 'Hai aperto tu' : 'Ha aperto ' + p.nome}, con ${eu(q)}` : a === 'rilancio' || a === 'punto' ? `${chi(p)}: ${t}` : undefined);
         suono(q ? 'fiche' : 'bussa');
-        disegna(); await pausa(p.umano ? 250 : a === 'busso' ? 550 : 950); break;
+        disegna(); await pausa(p.umano ? 250 : T() && a === 'parol' ? 550 : 950); break;
       }
       case 'cambio': {
         const { p, n, nuove } = d;
@@ -2530,12 +2491,12 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       case 'dai': {
         muto(); veleNuove = []; suono('carta'); voce('');
         const mie = d.nuove.get(io) || [];
-        if (mie.length && !d.su && !P.t.v.cieca && opz.spizzata === 2) mie.forEach(c => coperte.add(c)); else ordina();
+        if (mie.length ) copri(mie); else ordina();
         mano(mie.length > 1); disegna(); await pausa(650); if (coperte.size) await unaAUna(true); break;
       }
       case 'extra':
         voce(`J scoperto: una carta in più ${a(d.p)}`); suono('carta');
-        if (d.p.umano) { if (opz.spizzata === 2) coperte.add(d.c); mano(); }
+        if (d.p.umano) { coperte.add(d.c); mano(); }
         disegna(); await pausa(900); if (coperte.size) await unaAUna(true); break;
       case 'dieci': dice(d.p, d.si ? `Pago ${eu(d.costo)}` : 'Esco'); voce(`10 scoperto ${a(d.p)}: ${d.si ? 'piatto pagato' : 'fuori dal colpo'}`); suono(d.si ? 'fiche' : 'bussa'); disegna(); await pausa(1200); break;
       case 'una':
@@ -2546,7 +2507,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       case 'vele': muto(); veleNuove = d.i; suono('carta'); voce(''); if (P.t.v.id === 'buoni') mano(); disegna(); await pausa(900); break;
       case 'gira':
         muto(); suono('carta');
-        if (d.p.umano) { if (!P.t.v.cieca) coperte.delete(d.c); else if (opz.spizzata) coperte.add(d.c); mano(); if (P.t.v.cieca && coperte.size) await unaAUna(true); }
+        if (d.p.umano) { if (!P.t.v.cieca) coperte.delete(d.c); else coperte.add(d.c); mano(); if (P.t.v.cieca && coperte.size) await unaAUna(true); }
         voce(zitto() ? (d.p.umano ? 'Hai girato una carta' : `${d.p.nome} gira una carta`) : `${chi(d.p)}: ${Teresina.descrivi(Teresina.punteggio([...d.p.viste], d.p.viste.size, P.low, 0, d.p.viste.size === 5))}`);
         disegna(); await pausa(d.p.umano && P.t.v.cieca ? 250 : 900); break;
       case 'supera': dice(d.p, 'Supero!'); voce(`${chi(d.p)} in testa${zitto() ? '' : `: ${Teresina.descrivi(d.s)}`}`); disegna(); await pausa(900); break;
@@ -2561,7 +2522,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       }
       case 'parol':
         muto(); disegna();
-        esito('Paròl per tutti', `<p>Il piatto di ${eu(P.piatto)} non si assegna. ${P.finale ? 'Si apre ancora ai K' : 'Al prossimo colpo non c\'è invito, si apre con una coppia di K'} e chi era fuori rientra pagando la quota.</p>${apertura(d)}${prossimo()}`);
+        esito('Paròl per tutti', `<p>Il piatto di ${eu(P.piatto)} non si assegna. ${d.teresina ? 'Si rigioca una teresina con lo stesso mazziere, che sceglie quale. Non si versa l\'invito' : P.finale ? 'Si apre ancora ai K' : 'Al prossimo colpo non c\'è invito, si apre con una coppia di K'} e chi era fuori rientra pagando la quota.</p>${apertura(d)}${prossimo()}`);
         await avanti(); break;
       case 'vince': await finale(d); break;
       case 'ripresa':
@@ -2654,7 +2615,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     }
     else if (d.mostra && d.teresina) h = [...d.chi].sort((x, y) => y.rango - x.rango).map(g => `<div class="riga${d.vinte.has(g) ? ' v' : ''}"><span>${g.nome}</span><span class="mini">${g.punto.carte.map(mini).join('')}</span><span>${g.punto.carte.length ? Teresina.descrivi(g.punto.s) : P.t.v.gara ? 'Senza girare carte' : 'Tutto scartato'}${d.vinte.has(g) ? `, +${eu(d.vinte.get(g))}` : ''}</span></div>`).join('');
     else if (d.mostra) h = [...d.chi].sort((a, b) => d.vinte.has(b) - d.vinte.has(a) || Motore.confronta(b.valore, a.valore)).map(g => `<div class="riga${d.vinte.has(g) ? ' v' : ''}"><span>${g.nome}</span><span class="mini">${[...g.mano].sort((a, b) => b.r - a.r || b.s - a.s).map(mini).join('')}</span><span>${Motore.descrivi(g.valore)}${d.vinte.has(g) ? `, +${eu(d.vinte.get(g))}` : ''}</span></div>`).join('');
-    else h = `<p>Gli altri hanno passato: il piatto di ${eu(tot)} è ${d.primo.umano ? 'tuo' : 'di ' + d.primo.nome}.</p>`;
+    else h = `${d.scopre ? `<div class="riga v"><span>${d.scopre.nome}</span><span class="mini">${[...d.scopre.mano].sort((a, b) => b.r - a.r || b.s - a.s).map(mini).join('')}</span><span>${Motore.descrivi(d.scopre.valore)}</span></div>` : ''}<p>Gli altri hanno passato: il piatto di ${eu(tot)} è ${d.primo.umano ? 'tuo' : 'di ' + d.primo.nome}.</p>`;
     for (const o of d.onori || []) {
       const punto = o.quota === Motore.ONORI[8] ? 'la scala reale' : 'il poker', meno = o.da.filter(x => x.q < o.quota);
       if (o.tot) h += `<p class="onori"><b>Onori:</b> ${o.g.umano ? 'gli altri ti pagano' : `gli altri pagano ${a(o.g)}`} ${eu(o.quota)} a testa per ${punto}, +${eu(o.tot)}${meno.length && !rete ? ` (${meno.map(x => `${x.p.nome} solo ${eu(x.q)}`).join(', ')})` : ''}.</p>`;
@@ -2726,7 +2687,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       evento: vivo((t, d) => (rete ? rete.evento(t, d) : evento(t, d))), chiedi: vivo(chiedi)
     });
     if (ripresa) for (const k of ['mazziere', 'colpo', 'soglia', 'fondo', 'senzaInvito']) P[k] = ripresa[k];
-    if (ripresa) { P.pot = ripresa.pot ?? null; P.finale = ripresa.finale ? { ...ripresa.finale, inviti: [...ripresa.finale.inviti], fatti: [...ripresa.finale.fatti], perd: ripresa.finale.perd ? { ...ripresa.finale.perd } : null } : null; }
+    if (ripresa) { P.riserva = ripresa.riserva || 0; P.replica = !!ripresa.replica; for (const g of P.g) g.pagatoT ||= 0; P.pot = ripresa.pot ?? null; P.finale = ripresa.finale ? { ...ripresa.finale, inviti: [...ripresa.finale.inviti], fatti: [...ripresa.finale.fatti], perd: ripresa.finale.perd ? { ...ripresa.finale.perd } : null } : null; }
     else P.mazziere = Math.floor(Math.random() * P.g.length);
     if (ripresa?.debiti) P.debiti = ripresa.debiti.map(x => ({ ...x }));
     for (const k in battute) delete battute[k]; detti = []; nuovi = 0; disegnaDetti();
@@ -2740,8 +2701,8 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
 
   /* ---- Finestre ---- */
   function apriInizio() {
-    const o = { ...opz, ...caricata?.opz };
-    for (const [k, v] of Object.entries({ giocatori: o.giocatori, teresina: +o.teresina, reali: +o.reali, probabilita: +o.probabilita, spizzata: o.spizzata, chiamate: +o.chiamate, ritmo: o.ritmo })) {
+    const o = { ...opz, ...caricata?.opz }; o.senza = ammesse(o.senza);
+    for (const [k, v] of Object.entries({ giocatori: o.giocatori, teresina: +o.teresina, reali: +o.reali, chiamate: +o.chiamate })) {
       const r = document.querySelector(`input[name="${k}"][value="${v}"]`); if (r) r.checked = true;
     }
     caselle().forEach(c => { c.checked = !o.senza.includes(c.value); }); contaTeresine();
@@ -2754,15 +2715,17 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
   }
   function prendiOpzioni() {
     const v = n => +document.querySelector(`input[name="${n}"]:checked`).value;
-    opz = { ...opz, giocatori: v('giocatori'), teresina: v('teresina'), reali: v('reali'), senza: escluse(), probabilita: !!v('probabilita'), spizzata: v('spizzata'), chiamate: v('chiamate'), ritmo: v('ritmo') };
+    opz = { ...opz, giocatori: v('giocatori'), teresina: v('teresina'), reali: v('reali'), senza: escluse(), chiamate: v('chiamate') };
   }
   $('comincia').onclick = () => { if (!teresineOk(+document.querySelector('input[name="giocatori"]:checked').value, +document.querySelector('input[name="teresina"]:checked').value)) return; caricata = null; prendiOpzioni(); Voci.sveglia(); $('inizio').close(); suono('carta'); gioca(); };
   $('riprendi').onclick = () => {
     if (!teresineOk(salvata.g.filter(g => g.vivo).length, +salvata.teresine)) return;
     if (caricata) { opz = { ...opz, ...caricata.opz }; stat = caricata.stat; caricata = null; }
     opz.chiamate = +document.querySelector('input[name="chiamate"]:checked').value; Voci.sveglia();
-    opz.senza = escluse(); opz.reali = +document.querySelector('input[name="reali"]:checked').value; opz.probabilita = document.querySelector('input[name="probabilita"]:checked').value === '1'; opz.spizzata = +document.querySelector('input[name="spizzata"]:checked').value; opz.ritmo = +document.querySelector('input[name="ritmo"]:checked').value; $('inizio').close(); gioca(salvata); };
+    opz.senza = escluse(); opz.reali = +document.querySelector('input[name="reali"]:checked').value; $('inizio').close(); gioca(salvata); };
 
+  /* Nei salvataggi di prima possono esserci teresine tolte dal gioco: se non ne resta nessuna, tornano tutte. */
+  const ammesse = s => { const l = Teresina.VARIANTI.map(v => v.id).filter(id => (s || []).includes(id)); return l.length === Teresina.VARIANTI.length ? [] : l; };
   /* Teresine ammesse: si tengono da parte quelle escluse, così una variante nuova parte sempre accesa. */
   $('lista-teresine').innerHTML = Teresina.VARIANTI.map(v => `<label><input type="checkbox" name="ammessa" value="${v.id}" checked><span>${v.nome}${v.max ? `, fino a ${v.max}` : ''}</span></label>`).join('');
   const caselle = () => [...document.querySelectorAll('input[name="ammessa"]')], escluse = () => caselle().filter(c => !c.checked).map(c => c.value);
@@ -2854,7 +2817,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     try { localStorage.setItem(CHIAVE, JSON.stringify({ ...s, versione: 2 })); } catch { /* niente */ }
   }
   s?.partita?.g.forEach(g => { g.nome = VECCHI[g.nome] || g.nome; });
-  if (s?.opz) opz = { ...opz, ...s.opz };
+  if (s?.opz) { opz = { ...opz, ...s.opz }; opz.senza = ammesse(opz.senza); for (const k of ['probabilita', 'ritmo', 'spizzata']) delete opz[k]; }
   stat = s?.stat || { colpi: 0, vinti: 0, massimo: 0, mano: null };
   audio();
   $('piatto').innerHTML = '<small>Piatto</small>' + eu(0);
@@ -2971,10 +2934,73 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') pannello(false); });
     const PAUSA_BATTUTE = 1500;
 
+    /* ---- Chat audio ---- spedisci: porta i segnali a chi tiene il tavolo. */
+    function apriChat(spedisci, config) {
+      const c = Chiamata({ manda: spedisci, config, cambia: solo => { segna(); if (!solo) { if (rete) disegna(); if ($('voci').open) finestra(); } } });
+      const di = g => c.gente.find(x => Rete.stesso(x.nome, g.nome)), segno = g => { const x = c.dentro && di(g); return !x ? '' : ` invoce${x.muto ? ' muto' : ''}${c.parla(x.v) ? ' voce' : ''}`; };
+      function segna() {
+        $('mic').hidden = !c.dentro; $('mic').setAttribute('aria-pressed', !c.muto); $('mic').setAttribute('aria-label', c.muto ? 'Accendi il microfono' : 'Spegni il microfono'); $('mic').title = $('mic').getAttribute('aria-label');
+        if (rete && P) for (const g of P.g) { const e = !g.umano && $('p' + g.i), x = e && di(g); if (e) e.classList.toggle('voce', !!(c.dentro && x && c.parla(x.v))); }
+        $('vo-gente').querySelectorAll('[data-v]').forEach(e => e.classList.toggle('voce', c.parla(+e.dataset.v)));
+      }
+      const STATI = { connected: 'ti sente', failed: 'collegamento non riuscito, riprovo', disconnected: 'linea caduta, riprovo' };
+      let giro = 0;
+      async function finestra() {
+        const n = ++giro, altri = c.gente.filter(x => x.v !== c.mio);
+        $('vo-testo').textContent = !c.puo ? 'Questo browser non permette la chat audio.' : c.dentro ? altri.length ? '' : 'Sei nella chat audio. Aspetti che entri qualcun altro.' : altri.length ? 'Parla con gli altri mentre giochi. Il browser ti chiederà il permesso di usare il microfono.' : 'Parla con gli altri mentre giochi: ognuno decide se entrare. Il browser ti chiederà il permesso di usare il microfono.';
+        $('vo-gente').innerHTML = altri.map(x => `<div class="p" data-v="${x.v}"><span><b></b></span><span></span></div>`).join('');
+        altri.forEach((x, i) => { const r = $('vo-gente').children[i]; r.querySelector('b').textContent = x.nome; r.lastElementChild.textContent = c.dentro ? c.linea(x.v) === 'connected' ? x.muto ? 'microfono spento' : 'collegato' : STATI[c.linea(x.v)] || 'mi collego' : 'nella chat audio'; });
+        $('vo-errore').textContent = c.problema; $('vo-entra').hidden = c.dentro || !c.puo; $('vo-esci').hidden = $('vo-mic-su').hidden = $('vo-scelte').hidden = !c.dentro;
+        $('vo-mic-su').textContent = c.muto ? 'Accendi il microfono' : 'Spegni il microfono'; $('vo-livello').hidden = c.muto; $('vo-chiudi').textContent = rete ? 'Torna al tavolo' : 'Chiudi';
+        if (c.dentro) {
+          const d = await c.dispositivi(); if (n !== giro) return;
+          for (const [s, l, k, base] of [[$('vo-mic'), d.mic, 'mic', 'Quello del dispositivo'], [$('vo-casse'), d.casse, 'casse', 'Quelle del dispositivo']]) {
+            const voci = [{ id: '', nome: base }, ...l.filter(x => x.id !== 'default' && x.id !== 'communications')];
+            s.replaceChildren(...voci.map(x => new Option(x.nome, x.id))); s.value = voci.some(x => x.id === c.scelte[k]) ? c.scelte[k] : '';
+          }
+          $('vo-casse-riga').hidden = !d.casse.length; $('vo-casse-no').hidden = !!d.casse.length; livello();
+        }
+        segna();
+      }
+      /* La barra che si muove quando parli, solo a finestra aperta. */
+      let orecchio = null;
+      function livello() {
+        if (orecchio?.t === c.traccia) return; orecchio?.via(); orecchio = null; if (!c.traccia || !$('voci').open) return;
+        try {
+          const x = new AudioContext(), a = x.createAnalyser(), b = new Uint8Array(512); a.fftSize = 512; x.createMediaStreamSource(new MediaStream([c.traccia])).connect(a);
+          const t = setInterval(() => { a.getByteTimeDomainData(b); let m = 0; for (const y of b) m = Math.max(m, Math.abs(y - 128)); $('vo-livello').firstElementChild.style.width = Math.min(100, m * 1.6) + '%'; }, 80);
+          orecchio = { t: c.traccia, via() { clearInterval(t); x.close(); } };
+        } catch { /* senza barra */ }
+      }
+      $('voci').onclose = () => { orecchio?.via(); orecchio = null; };
+      $('vo-entra').onclick = async () => { $('vo-entra').disabled = true; $('vo-testo').textContent = 'Consenti il microfono quando il browser te lo chiede.'; await c.entra(); $('vo-entra').disabled = false; };
+      $('vo-esci').onclick = () => c.esci(); $('vo-chiudi').onclick = () => $('voci').close(); $('vo-prova').onclick = () => c.prova();
+      const scambiaMic = async () => { $('mic').disabled = $('vo-mic-su').disabled = true; await (c.muto ? c.accendi() : c.spegni()); $('mic').disabled = $('vo-mic-su').disabled = false; if (c.problema && !$('voci').open) avviso(c.problema); };
+      $('mic').onclick = $('vo-mic-su').onclick = scambiaMic;
+      /* Mentre si spizza il tavolo è coperto: il pulsante del microfono viene davanti. */
+      new MutationObserver(() => { const m = $('mic'), su = $('lente').open; if (su !== $('lente').contains(m)) if (su) $('lente').append(m); else $('apri-voce').before(m); }).observe($('lente'), { attributes: true, attributeFilter: ['open'] });
+      $('vo-mic').onchange = e => c.scegli('mic', e.target.value); $('vo-casse').onchange = e => c.scegli('casse', e.target.value);
+      $('apri-voce').onclick = $('rete-voce').onclick = () => { finestra(); if (!$('voci').open) $('voci').showModal(); };
+      return chat = { c, segno };
+    }
+    const segnaleOk = d => d && typeof d === 'object' && JSON.stringify(d).length < 14000;
+
     /* ---- Chi apre il tavolo ---- ripresa: la serata interrotta da cui si riparte. */
     function oste(ripresa = null) {
       const amici = [], id = ripresa?.id || Rete.caso(10), gettonePeer = ripresa?.token || Rete.caso(16); let serata = '', finita = false;
       if (ripresa) for (const g of ripresa.p.g) if (g.chiave) amici.push(g.amico = { chiave: g.chiave, nome: g.nome, faccia: g.faccia || '', conn: null, pend: null, persoDa: 0 });
+      /* Chat audio: qui si tiene l'elenco di chi c'è (io sono il numero 0) e si passano i segnali tra gli altri. */
+      const inVoce = new Map(); let numeroVoce = 0;
+      const diffondi = () => {
+        const l = [...inVoce].map(([v, x]) => ({ v, nome: x.a ? x.a.nome : io_, muto: x.muto }));
+        chat.c.chi(l, 0); for (const a of presenti()) manda(a, { k: 'au', t: 'chi', l, tu: a.v });
+      };
+      function voce(v, a, m) {
+        if (m.t === 'entra') inVoce.set(v, { a, muto: !!m.muto }); else if (m.t === 'esce') inVoce.delete(v); else if (m.t === 'muto' && inVoce.has(v)) inVoce.get(v).muto = !!m.m;
+        else if (m.t === 's' && inVoce.has(v) && inVoce.has(m.a) && segnaleOk(m.d)) { const y = inVoce.get(m.a); if (y.a) manda(y.a, { k: 'au', t: 's', da: v, d: m.d }); else chat.c.segnale(v, m.d); return; } else return;
+        diffondi();
+      }
+      apriChat(m => voce(0, null, m), () => peer?.options?.config || {});
       let numero = 0, inGioco = false, io_ = null, peer = null, pronto = false;
       const manda = (a, m) => { try { if (a.conn?.open) a.conn.send(m); } catch { /* si vedrà dal silenzio */ } };
       const presenti = () => amici.filter(a => a.conn), posto = a => P?.g.find(g => g.remoto === a);
@@ -2985,7 +3011,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
         $('rete-testo').textContent = !pronto ? 'Apro il tavolo...' : inGioco ? 'Il tavolo resta aperto finché tieni aperta questa pagina. La partita si salva a ogni colpo e puoi riprenderla da questo dispositivo. Con lo stesso link un amico può entrare anche adesso.' : ripresa ? 'Il link è lo stesso di prima: agli amici basta riaprirlo. Quando ci siete, riprendi: per chi manca gioca il computer finché non torna.' : 'Manda il link agli amici. Quando ci siete tutti, dai le carte.';
         $('rete-via').disabled = !presenti().length; $('rete-via').textContent = inGioco ? 'Nuova partita con gli stessi' : presenti().length ? ripresa ? 'Riprendi la partita' : 'Dai le carte' : 'Aspetto il primo amico';
       }
-      const perso = (a, c) => { if (a.conn !== c) return; a.conn = null; a.persoDa = Date.now(); try { c.close(); } catch { /* già chiuso */ } if (a.pend?.tipo === 'evento') a.pend.ok(); aggiorna(); };
+      const perso = (a, c) => { if (a.conn !== c) return; a.conn = null; a.persoDa = Date.now(); if (inVoce.delete(a.v)) diffondi(); try { c.close(); } catch { /* già chiuso */ } if (a.pend?.tipo === 'evento') a.pend.ok(); aggiorna(); };
       function entra(conn) {
         let a = null, visto = Date.now();
         const scade = setTimeout(() => { if (!a) conn.close(); }, 15000);
@@ -3003,14 +3029,15 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
               const presi = [io_, ...amici.map(x => x.nome)], radice = n; for (let i = 2; presi.some(x => Rete.stesso(x, n)); i++) n = radice.slice(0, 10) + ' ' + i;
               a = { chiave, nome: n, faccia: valida(String(m.faccia)) ? String(m.faccia) : '', pend: null }; amici.push(a);
             }
-            clearTimeout(scade); const vecchia = a.conn; a.conn = conn; a.visto = visto; a.persoDa = null; if (vecchia && vecchia !== conn) vecchia.close();
-            manda(a, { k: 'ciao', nome: a.nome, oste: io_ }); scambia(io_, a.nome, m => manda(a, m)); suono('bussa');
+            clearTimeout(scade); const vecchia = a.conn; if (inVoce.delete(a.v)) diffondi(); a.conn = conn; a.v = ++numeroVoce; a.visto = visto; a.persoDa = null; if (vecchia && vecchia !== conn) vecchia.close();
+            manda(a, { k: 'ciao', nome: a.nome, oste: io_ }); scambia(io_, a.nome, m => manda(a, m)); suono('bussa'); diffondi();
             if (inGioco && posto(a)) { siediti(a); if (a.pend?.tipo === 'evento') a.pend.ok(); else if (a.pend) manda(a, a.pend.msg()); }
             aggiorna(); return;
           }
           if (a && a.conn === conn && m.k === 'chiedo' && posto(a)) return void prestito(posto(a), +m.a, +m.q);
           if (a && a.conn === conn && m.k === 'rendo' && posto(a)) return rendi(posto(a), +m.da, +m.q);
           if (a && a.conn === conn && m.k === 'presto') { const f = attese.get(m.n); if (f && f.chi === a) f.ok(m.si === true); return; }
+          if (a && a.conn === conn && m.k === 'au') return voce(a.v, a, m);
           if (a && a.conn === conn && m.k === 'serate') return aggiungi(m.l);
           if (a && a.conn === conn && m.k === 'b' && inGioco && posto(a)) return void lancia(posto(a), m, a);
           if (a && a.conn === conn && m.k === 'r' && a.pend?.id === m.id) a.pend.ok(m.v);
@@ -3051,7 +3078,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
         if (!libera(g) || !Number.isInteger(q) || !P.rendi(g.i, da, q)) return soldi(g, '');
         tavolo.salva(); soldi(P.g[da], `${g.nome} ti ha restituito ${eu(q)}.`); soldi(g, `Hai restituito ${eu(q)} ${a_(P.g[da].nome)}.`);
       }
-      const siediti = a => manda(a, { k: 'via', ritmo: opz.ritmo, ...Rete.foto(P, posto(a).i) });
+      const siediti = a => manda(a, { k: 'via', ...Rete.foto(P, posto(a).i) });
       /* Manda qualcosa e aspetta la risposta; undefined se tocca al computer. */
       const aspettaDa = (a, tipo, msg) => new Promise(ok => {
         const n = ++numero, m = () => ({ ...msg(), id: n });
@@ -3083,7 +3110,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       }
       function riparti() {
         errore(''); const { p, opz: o } = ripresa; serata = ripresa.serata; ripresa = null;
-        opz = { ...opz, ...o }; for (const a of amici) if (!a.conn) a.persoDa = Date.now() - RITORNO;
+        opz = { ...opz, ...o, senza: ammesse(o.senza) }; for (const a of amici) if (!a.conn) a.persoDa = Date.now() - RITORNO;
         parti(p, p.g.map(({ amico, chiave, ...g }) => (amico ? { ...g, remoto: amico } : g)));
       }
       function parti(da, posti_) {
@@ -3115,8 +3142,8 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
           try {
             if (finita) return localStorage.removeItem(SERATA);
             localStorage.setItem(SERATA, JSON.stringify({
-              v: 1, id, token: gettonePeer, serata, nome: io_, opz: { teresina: opz.teresina, reali: opz.reali, senza: opz.senza, ritmo: opz.ritmo, giocatori: opz.giocatori },
-              p: { ...stato(), debiti: P.debiti, g: P.g.map(g => ({ nome: g.nome, faccia: g.faccia, fiches: g.fiches, vivo: g.vivo, pagato: g.pagato, quota: g.quota || 0, base: g.base, umano: !!g.umano, chiave: g.remoto?.chiave })) }
+              v: 1, id, token: gettonePeer, serata, nome: io_, opz: { teresina: opz.teresina, reali: opz.reali, senza: opz.senza, giocatori: opz.giocatori },
+              p: { ...stato(), debiti: P.debiti, g: P.g.map(g => ({ nome: g.nome, faccia: g.faccia, fiches: g.fiches, vivo: g.vivo, pagato: g.pagato, pagatoT: g.pagatoT, quota: g.quota || 0, base: g.base, umano: !!g.umano, chiave: g.remoto?.chiave })) }
             }));
           } catch { /* senza memoria si gioca lo stesso */ }
         },
@@ -3136,7 +3163,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
         },
         finita: () => P.vivi.length === 1 || !P.vivi.some(g => g.umano || g.remoto),
         apri() { mostra('link', 'lista', 'via', 'lascia', 'chiudi'); aggiorna(); errore(''); apriFinestra(); },
-        lascia() { for (const a of amici) manda(a, { k: 'fine', salvata: inGioco && !finita }); chiuso = true; via(); }
+        lascia() { chat.c.esci(true); for (const a of amici) manda(a, { k: 'fine', salvata: inGioco && !finita }); chiuso = true; via(); }
       };
       sala = tavolo;
       tavolo.crea = nome => {
@@ -3169,16 +3196,18 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
       let conn = null, peer = null, catena = Promise.resolve(), nomeOste = 'chi tiene il tavolo', finito = false, seduto = false, entrato = false, visto = 0, giro = 0, fermo = '', prove = 0, battutaDa = 0;
       const CH = 'poker-posto'; let mio = null; try { mio = JSON.parse(localStorage.getItem(CH)); } catch { /* niente */ }
       const chiave = mio?.id === id && mio.chiave ? mio.chiave : Rete.caso(20);
+      apriChat(m => { try { conn?.send({ k: 'au', ...m }); } catch { /* si riannuncia al rientro */ } }, () => peer?.options?.config || {});
       const rispondi = (n, v) => { try { conn?.send({ k: 'r', id: n, v }); } catch { /* si ripete al rientro */ } };
-      function chiudiTutto(t) { finito = true; gettone++; chiudiLente(); finitiPrestiti(); if ($('variante').open) $('variante').close(); striscia(''); $('rete-testo').textContent = t; errore(''); lista([]); mostra('casa'); apriFinestra(); try { peer?.destroy(); } catch { /* niente */ } }
+      function chiudiTutto(t) { finito = true; chat.c.esci(true); if ($('voci').open) $('voci').close(); gettone++; chiudiLente(); finitiPrestiti(); if ($('variante').open) $('variante').close(); striscia(''); $('rete-testo').textContent = t; errore(''); lista([]); mostra('casa'); apriFinestra(); try { peer?.destroy(); } catch { /* niente */ } }
       function ricevi(m) {
         visto = Date.now();
         if (!m || typeof m !== 'object') return;
-        if (m.k === 'ciao') { entrato = true; fermo = ''; prove = 0; nomeOste = Rete.nome(m.oste) || nomeOste; errore(''); striscia(''); scambia(m.nome, nomeOste, x => conn?.send(x)); $('ti-rete').textContent = 'Sei al tavolo'; }
+        if (m.k === 'ciao') { entrato = true; fermo = ''; prove = 0; nomeOste = Rete.nome(m.oste) || nomeOste; errore(''); striscia(''); scambia(m.nome, nomeOste, x => conn?.send(x)); $('ti-rete').textContent = 'Sei al tavolo'; chat.c.rientra(); }
         else if (m.k === 'no') chiudiTutto(Rete.pulisci(m.t));
         else if (m.k === 'fine') chiudiTutto(`${nomeOste === 'chi tiene il tavolo' ? 'Chi teneva il tavolo' : nomeOste} ha chiuso il tavolo.${m.salvata ? ' La partita è salvata: se la riprende, torna qui con lo stesso link.' : ''}`);
         else if (m.k === 'pausa') { fermo = `${nomeOste} ha chiuso la pagina: quando la riapre si riprende da qui`; peer?.giu(); }
         else if (m.k === 'serate') aggiungi(m.l);
+        else if (m.k === 'au') { if (m.t === 'chi' && Array.isArray(m.l)) chat.c.chi(m.l.slice(0, 6).map(x => ({ v: +x.v, nome: Rete.nome(x.nome), muto: !!x.muto })), +m.tu); else if (m.t === 's') chat.c.segnale(+m.da, m.d); }
         else if (m.k === 'b') { const t = Rete.messaggio(m.t); if (seduto) battuta(+m.p, t ? { t } : { n: +m.n }); }
         else if (m.k === 'sala') {
           nomeOste = Rete.nome(m.oste); lista(m.chi.map(Rete.nome)); mostra('lista', 'lascia');
@@ -3188,7 +3217,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
           const g = ++gettone; attendono = []; chiusura = []; chiudiLente(); finitiPrestiti(); if ($('variante').open) $('variante').close();
           Voci.zitto(); parlante = null; parlando = Promise.resolve(); muto(); for (const k in note) delete note[k];
           coperte.clear(); scelte.clear(); sceglie = unaSola = false; mostrabili = girabile = null; veleNuove = []; turno = null; $('mano').classList.remove('scegli');
-          rete = questo; seduto = true; opz = { ...opz, ritmo: [1.5, 1, .45].includes(m.ritmo) ? m.ritmo : 1 }; P = Rete.applica(null, m.s); io = P.g[m.s.io];
+          rete = questo; seduto = true; P = Rete.applica(null, m.s); io = P.g[m.s.io];
           $('rete').close(); if ($('inizio').open) $('inizio').close(); $('esito').hidden = true; $('banco').hidden = false; voce('');
           posti(); ordina(); mano(); disegna(); attesa(''); catena = Promise.resolve(); giro = g; restaSveglio();
         } else if (seduto && m.k === 'soldi') {
