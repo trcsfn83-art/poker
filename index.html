@@ -245,6 +245,7 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
 @media (max-width:600px) and (max-aspect-ratio:1249/1000){.inrete header{gap:5px;padding-left:8px;padding-right:8px}.inrete header button{padding-left:8px;padding-right:8px}}
 @media (max-height:500px) and (min-aspect-ratio:1250/1000){.inrete header h1{display:none}.inrete #apri-voce{margin-right:auto}}
 #lente #mic{position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));height:42px;color:#fff}
+#inizio .versione{margin:2px 0 10px;font-size:14px;line-height:1.3;color:#5d4750}
 
 </style>
 </head>
@@ -277,7 +278,8 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <h2 id="ti">Ti siedi al tavolo?</h2>
   <p>Cinque carte, un cambio, e nessuno che dica la verità.</p>
   <p class="firma">Sviluppato da Stefano Trocino</p>
-  <p class="riga2 inizio-azioni"><button type="button" id="riprendi-serata" hidden></button><button type="button" id="con-altri">Gioca con altre persone</button><button type="button" class="sec" id="apri-salva">Salva o carica una partita</button><button type="button" class="sec" id="apri-serate" hidden>Conto delle serate</button></p>
+  <p class="versione">Si gioca con fiches finte, senza soldi veri.<br>Versione 12 del 1° gennaio 2027</p>
+  <p class="riga2 inizio-azioni"><button type="button" id="riprendi-serata" hidden></button><button type="button" id="con-altri">Gioca con altre persone</button><button type="button" class="sec" id="apri-salva">Salva o carica una partita</button><button type="button" class="sec" id="apri-serate" hidden>Classifica delle serate</button></p>
   <p id="con-altri-nota" hidden>Qui giochi contro il computer. Per giocare con altre persone apri il gioco dal suo indirizzo web.</p>
   <fieldset><legend>Che cosa si gioca</legend><div class="sc">
     <label><input type="radio" name="teresina" value="1"><span>Poker e teresina con il pot</span></label><label><input type="radio" name="teresina" value="2"><span>Solo teresine</span></label><label><input type="radio" name="teresina" value="0"><span>Solo poker</span></label></div></fieldset>
@@ -325,7 +327,7 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <div class="fine"><button type="button" data-r="apri" id="rete-apri">Apri il tavolo</button><button type="button" data-r="siedi" id="rete-siedi">Siediti</button><button type="button" data-r="via" id="rete-via">Dai le carte</button><button type="button" class="sec" data-r="scelte" id="rete-scelte">Scelte del gioco</button><button type="button" class="sec" data-r="chiudi" id="rete-chiudi">Torna al gioco</button><button type="button" class="sec" data-r="indietro" id="rete-indietro">Indietro</button><button type="button" class="sec" data-r="lascia" id="rete-lascia">Esci dal tavolo</button><button type="button" data-r="casa" id="rete-casa">Gioca contro il computer</button></div>
 </dialog>
 <dialog id="serate" aria-labelledby="ti-serate">
-  <h2 id="ti-serate">Conto delle serate</h2>
+  <h2 id="ti-serate">Classifica delle serate</h2>
   <div id="se-corpo"></div>
   <div class="fine"><button type="button" class="sec" id="se-chiudi">Chiudi</button></div>
 </dialog>
@@ -451,9 +453,9 @@ dialog{padding:14px 20px 12px}dialog h2{font-size:27px}dialog .fine{bottom:-12px
   <h3>Conti e prestiti in rete</h3>
   <p>In rete ognuno vede solo il proprio conto. Quelli di tutti compaiono nella classifica finale.</p>
   <p>Quando ti restano 10 € o meno, a fine colpo puoi chiedere un prestito a un'altra persona, anche se sei rimasto a zero. Ai giocatori del computer non si può chiedere. L'altro accetta o rifiuta, e se non ha abbastanza soldi tu vedi solo un rifiuto. La richiesta e il debito li vedete solo voi due. Puoi restituire i soldi a fine colpo, tutti o in parte. Quello che manca si conta nella classifica finale. Chi resta a zero senza un prestito lascia il tavolo.</p>
-  <p>Dopo la classifica finale il pulsante "I conti veri" dice chi deve dare quanto a chi. Nella realtà tutto vale la metà: chi nel gioco vince 10 € ne riceve 5. Se al tavolo c'era il computer, quello che ha vinto o perso si divide in parti uguali tra le persone. Il gioco fa solo il calcolo.</p>
-  <h3>Il conto delle serate</h3>
-  <p>Ogni partita in rete arrivata alla classifica finale entra nel conto delle serate, con le cifre dei conti veri: chi ha vinto e perso ogni sera, e il totale. Le persone si riconoscono dal nome, quindi scrivete sempre lo stesso. Ogni dispositivo tiene le partite a cui ha partecipato. Quando vi ritrovate allo stesso tavolo, il dispositivo di chi lo apre e quello di ogni amico si scambiano le partite che avete fatto insieme, così se uno le ha perse le ritrova.</p>
+  <p>Fiches e prestiti sono finti: servono solo al gioco e non valgono soldi veri.</p>
+  <h3>La classifica delle serate</h3>
+  <p>Ogni partita in rete arrivata alla classifica finale entra nella classifica delle serate: chi ha vinto e perso ogni sera, in fiches finte, e il totale. Se al tavolo c'era il computer, quello che ha vinto o perso si divide in parti uguali tra le persone. Le persone si riconoscono dal nome, quindi scrivete sempre lo stesso. Ogni dispositivo tiene le partite a cui ha partecipato. Quando vi ritrovate allo stesso tavolo, il dispositivo di chi lo apre e quello di ogni amico si scambiano le partite che avete fatto insieme, così se uno le ha perse le ritrova.</p>
   <h3>Spizzare</h3>
   <p>Spizzare vuol dire scoprire una carta piano piano, per indovinarla prima di vederla tutta. Quando alzi le carte la prima la vedi subito e le altre stanno sotto, unite: si spizza dalla seconda. Dopo il cambio si spizzano tutte le carte nuove. Clicca più volte e in fretta sulla carta, o toccala se sei al telefono: a ogni colpetto quella di sopra scivola un poco, e sotto spunta subito l'angolo in alto a sinistra con il numero, poi il resto della carta. Se ti fermi, resta dov'è. Le carte già viste restano aperte a ventaglio, così le leggi mentre scopri la prossima. Puoi anche trascinarla con il dito o con il mouse.</p>
   <p>Un aiuto dal lato lungo: due semi sul margine sono un 5, tre un 6, un 7 o un 8, quattro un 9 o un 10. Se vedi una cornice è una figura, se non vedi nulla è un asso. Se lasci una carta coperta, toccala quando vuoi per riprenderla.</p>
@@ -1785,34 +1787,24 @@ const Rete = ((M, T) => {
     if (r.a === 'punta') return Number.isInteger(r.q) && r.q >= 0 ? { a: 'punta', q: r.q, ...(r.nonviste === true ? { nonviste: true } : {}) } : undefined;
     return { a: r.a };
   }
-  /* Conti veri a fine partita, in centesimi. vinte: quanto ha vinto o perso nel gioco ogni persona, in unità da 5 centesimi.
-     Quello che ha vinto o perso il computer si divide in parti uguali; nella realtà vale la metà. La somma torna sempre a zero. */
+  /* Risultato di ogni persona a fine partita, per la classifica delle serate. vinte: fiches vinte o perse. Quelle del computer
+     si dividono in parti uguali e la somma torna sempre a zero. Si tengono a metà, come nelle partite già registrate. */
+
   function saldi(vinte) {
     const n = vinte.length, media = vinte.reduce((s, x) => s + x, 0) / n, giusti = vinte.map(x => (x - media) * 5 / 2), netti = giusti.map(Math.floor);
     const ordine = giusti.map((x, i) => [x - netti[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
     for (let k = -netti.reduce((s, x) => s + x, 0), j = 0; k > 0; k--, j++) netti[ordine[j][1]]++;
-    /* Meno passaggi possibile: si provano tutti gli abbinamenti, al massimo sei persone. */
-    const prova = (c, i) => {
-      while (i < n && !c[i]) i++;
-      if (i >= n) return [];
-      let meglio = null;
-      for (let j = i + 1; j < n; j++) if (c[i] * c[j] < 0) {
-        const d = [...c]; d[j] += c[i]; d[i] = 0; const l = prova(d, i + 1);
-        if (!meglio || l.length + 1 < meglio.length) meglio = [c[i] < 0 ? { da: i, a: j, q: -c[i] } : { da: j, a: i, q: c[i] }, ...l];
-      }
-      return meglio;
-    };
-    return { netti: netti.map(x => x || 0), passaggi: prova(netti, 0) };
+    return { netti: netti.map(x => x || 0) };
   }
   const caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
-  return { VERSIONE: 11, cod, nome, messaggio, stesso, pulisci, visibili, foto, applica, rileggi, domanda, leggiDomanda, rispondo, controlla, saldi, caso };
+  return { VERSIONE: 12, cod, nome, messaggio, stesso, pulisci, visibili, foto, applica, rileggi, domanda, leggiDomanda, rispondo, controlla, saldi, caso };
 })(typeof Motore !== 'undefined' ? Motore : require('./motore.js'), typeof Teresina !== 'undefined' ? Teresina : require('./teresina.js'));
 if (typeof module !== 'undefined') module.exports = Rete;
 
 </script>
 <script>
-/* Il conto delle serate: per ogni partita in rete finita, quanto ha vinto o perso davvero ogni persona, in centesimi.
-   Il registro è { l: [{ id, quando, conti: [{ nome, q }] }], via: [id tolti] }. Qui non c'è grafica né memoria. */
+/* La classifica delle serate: per ogni partita in rete finita, quante fiches finte ha vinto o perso ogni persona. */
+/* Il registro è { l: [{ id, quando, conti: [{ nome, q }] }], via: [id tolti] }. Qui non c'è grafica né memoria. */
 const Serate = (R => {
   const vuoto = () => ({ l: [], via: [] }), idBuono = x => /^[a-z0-9]{8,20}$/.test(x);
   /* Una partita arrivata da fuori: ricostruita campo per campo, o null se non torna. */
@@ -2603,11 +2595,10 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
         salva(true); const testo = 'La partita è finita.<br><span class="firma">Sviluppato da Stefano Trocino</span>';
         if (d.saldi) {
           serate?.segna(d);
-          /* In rete si passa dalla classifica ai conti veri e viceversa. */
-          const classifica = $('esito').innerHTML, eur = c => eu(Math.abs(c) / 5), pc = d.chi.length > d.persone.length;
-          const conti = `<h2>I conti veri</h2>${d.persone.map((g, i) => [g, d.saldi.netti[i]]).sort((x, y) => y[1] - x[1]).map(([g, c]) => `<div class="riga due"><span>${g.nome}</span><span>${c < 0 ? '−' : c ? '+' : ''}${eur(c)}</span></div>`).join('')}<p class="dare">${d.saldi.passaggi.map(x => `<b>${d.persone[x.da].nome}</b> dà <b>${eur(x.q)}</b> ${a({ nome: d.persone[x.a].nome })}`).join('<br>') || 'Nessuno deve niente a nessuno.'}</p><p>Valgono la metà del gioco, prestiti compresi.${pc ? ' Quello che ha vinto o perso il computer è diviso in parti uguali.' : ''}</p>`;
-          const vedi = veri => { $('esito').innerHTML = veri ? conti : classifica; $('esito').scrollTop = 0; pulsanti(testo, [{ id: 'conti', t: veri ? 'Classifica' : 'I conti veri', c: rete.ospite ? 'ok' : '', f: () => vedi(!veri) }, ...(veri ? [{ id: 'serate', t: 'Conto delle serate', f: () => serate.apri() }] : []), ...(rete.ospite ? [] : [{ id: 'nuova', t: 'Nuova partita', c: 'ok', f: () => rete.apri() }])]); };
-          vedi(false); if (rete.ospite) break; await new Promise(() => {});
+
+          pulsanti(testo, [...(d.persone.length > 1 ? [{ id: 'serate', t: 'Classifica delle serate', c: rete.ospite ? 'ok' : '', f: () => serate.apri() }] : []), ...(rete.ospite ? [] : [{ id: 'nuova', t: 'Nuova partita', c: 'ok', f: () => rete.apri() }])]);
+          if (rete.ospite) break; await new Promise(() => {});
+
         }
         await new Promise(() => pulsanti(testo, [{ id: 'nuova', t: 'Nuova partita', c: 'ok', f: () => (rete ? rete.apri() : apriInizio()) }])); break;
       }
@@ -2954,7 +2945,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     const SERATA = 'poker-serata', BLOCCO = 'poker-tavolo-';
     const sospesa = () => { try { const s = JSON.parse(localStorage.getItem(SERATA)); return s?.v === 1 && codice('#tavolo=' + s.id) && s.p.g.length > 1 && s.p.g.some(g => g.umano) ? s : null; } catch { return null; } };
 
-    /* ---- Il conto delle serate ---- */
+    /* ---- Le serate ---- */
     const REG = 'poker-serate';
     const registro = () => { try { return Serate.leggi(JSON.parse(localStorage.getItem(REG))); } catch { return Serate.vuoto(); } };
     const tieni = r => { try { localStorage.setItem(REG, JSON.stringify(r)); navigator.storage?.persist?.().catch(() => {}); } catch { /* senza memoria non si segna */ } };
@@ -2962,9 +2953,9 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
     /* Pochi per volta: un messaggio non può superare i 16 KB. */
     const scambia = (io_, lui, manda) => { const l = Serate.comuni(registro(), io_, lui); for (let i = 0; i < l.length; i += 30) manda({ k: 'serate', l: l.slice(i, i + 30) }); };
     function disegnaSerate() {
-      const { totale, sere } = Serate.riassunto(registro()), eur = c => `${c < 0 ? '−' : c ? '+' : ''}${eu(Math.abs(c) / 5)}`, righe = (l, quante) => l.map(x => `<div class="p"><span><b>${x.nome}</b>${quante ? `, ${x.sere === 1 ? 'una serata' : `${x.sere} serate`}` : ''}</span><b>${eur(x.q)}</b></div>`).join('');
+      const { totale, sere } = Serate.riassunto(registro()), eur = c => `${c < 0 ? '−' : c ? '+' : ''}${eu(Math.round(Math.abs(c) * 2 / 5))}`, righe = (l, quante) => l.map(x => `<div class="p"><span><b>${x.nome}</b>${quante ? `, ${x.sere === 1 ? 'una serata' : `${x.sere} serate`}` : ''}</span><b>${eur(x.q)}</b></div>`).join('');
       $('se-corpo').innerHTML = !sere.length ? '<p>Ancora nessuna serata. Qui trovi chi ha vinto e perso, dopo la classifica finale di ogni partita con gli amici.</p>'
-        : `<h3>Totale</h3>${righe(totale, true)}<h3>Sera per sera</h3>${sere.map((s, i) => `<details${i ? '' : ' open'}><summary><b>${s.giorno.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}</b>${s.partite > 1 ? `, ${s.partite} partite` : ''}</summary>${righe(s.conti)}<button type="button" class="sec togli" data-i="${i}">Togli dal conto</button></details>`).join('')}<p class="nota-serate">Sono i conti veri, la metà del gioco, delle partite a cui hai partecipato da questo dispositivo.</p>`;
+        : `<h3>Totale</h3>${righe(totale, true)}<h3>Sera per sera</h3>${sere.map((s, i) => `<details${i ? '' : ' open'}><summary><b>${s.giorno.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}</b>${s.partite > 1 ? `, ${s.partite} partite` : ''}</summary>${righe(s.conti)}<button type="button" class="sec togli" data-i="${i}">Togli dalla classifica</button></details>`).join('')}<p class="nota-serate">Sono fiches finte, non soldi veri. Conta le partite a cui hai partecipato da questo dispositivo.</p>`;
       $('se-corpo').querySelectorAll('.togli').forEach(b => { b.onclick = () => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Tolgo davvero questa serata?'; return; } tieni(Serate.togli(registro(), sere[b.dataset.i].ids)); disegnaSerate(); }; });
     }
     serate = {
@@ -3217,7 +3208,7 @@ document.documentElement.style.setProperty('--retro', Disegni.RETRO);
         },
         battuta: m => lancia(io, m, tavolo),
         /* Chi è entrato a partita iniziata risponde solo di quello che è successo dopo. */
-        saldi() { const persone = P.g.filter(g => g.umano || g.remoto); return { serata, quando: Date.now(), persone, saldi: Rete.saldi(persone.map(g => P.conto(g) - (g.base ?? CONTO))) }; },
+        saldi() { const persone = P.g.filter(g => g.umano || g.remoto); return { serata, quando: Date.now(), persone, saldi: { netti: Rete.saldi(persone.map(g => P.conto(g) - (g.base ?? CONTO))).netti } }; },
         prestiti: { chiedi: (a, q) => prestito(io, a, q), rendi: (da, q) => rendi(io, da, q) },
         evento(t, d) {
           aFineColpo = FINE.includes(t); if (aFineColpo) tavolo.salva();
